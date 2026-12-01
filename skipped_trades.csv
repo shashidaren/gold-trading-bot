@@ -2453,3 +2453,6 @@ Timestamp,Reason,Price,ATR
 2026-12-01 08:48:08,Blackout: London Open & Early Session Kill-Zone,3649.59,1.56
 2026-12-01 08:50:09,Blackout: London Open & Early Session Kill-Zone,3650.06,1.50
 2026-12-01 08:54:05,Blackout: London Open & Early Session Kill-Zone,3651.38,1.47
+2026-12-01 10:33:04,SL Cooldown: 21 min remaining (2 consecutive SLs -> 60m cooldown),3656.10,1.65
+2026-12-01 10:34:05,SL Cooldown: 20 min remaining (2 consecutive SLs -> 60m cooldown),3655.56,1.63
+2026-12-01 10:53:06,SL Cooldown: 1 min remaining (2 consecutive SLs -> 60m cooldown),3652.92,1.27
