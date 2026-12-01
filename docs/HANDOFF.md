@@ -20,21 +20,21 @@ from the first commit.
 <!-- HANDOFF-SNAPSHOT machine-checked by tools/handoff_check.py; refresh with --update -->
 | key | value |
 |---|---|
-| as_of_utc | 2026-11-27 17:59 |
-| data_collection | 607 |
-| closed_trades | 1079 |
-| outcomes | 241W/474L/360BE/4TIME |
+| as_of_utc | 2026-12-01 02:59 |
+| data_collection | 634 |
+| closed_trades | 1103 |
+| outcomes | 245W/483L/370BE/5TIME |
 | decisive_wr_pct | 33.7 |
-| engine_ledger_usd | 94.68 |
-| true_equity_usd | 77.74 |
+| engine_ledger_usd | 71.22 |
+| true_equity_usd | 54.29 |
 | cost_usd_per_side | 0.20 |
-| net_pnl_usd_at_cost | -853.86 |
+| net_pnl_usd_at_cost | -886.91 |
 | cutover_utc | 2026-10-06 03:00 |
-| structstop_era_trades | 582 |
-| structstop_era_outcomes | 156W/263L/160BE/3TIME |
-| log_bars | 83215 |
-| log_last_bar_utc | 2026-11-27 17:59 |
-| skip_rows | 2404 |
+| structstop_era_trades | 606 |
+| structstop_era_outcomes | 160W/272L/170BE/4TIME |
+| log_bars | 84932 |
+| log_last_bar_utc | 2026-12-01 02:59 |
+| skip_rows | 2445 |
 | open_trade | none |
 <!-- /HANDOFF-SNAPSHOT -->
 
@@ -228,46 +228,15 @@ ritual before drawing any conclusion. The list below is the detailed version.
 | 2026-10-23 11:59 UTC (journal + indicator audit, **display-only; no runtime change**) | **695 closed** (140W/300L/253BE/2TIME, 31.8% dec [27.6–36.3], net −$649.24 at $0.40), **198 in struct-stop era** (55W/89L/53BE/1TIME, 38.2% [30.7–46.3], net −$131.63), BUY #697 open @ $4 027.91. `check_data` 0 fail/8 warn, `handoff_check` FRESH, `check_structural_stop` PASS (0 inside), `check_gap_rides` **3/2 REACHED** (+#687 SELL 2026-10-22, no gap-through). New `tools/journal.py` self-journal (BUY vs SELL, ATR/session/hour buckets, 11 lab indicators with Fisher p) + `docs/INDICATOR-AUDIT-2026-10-23.md` — no extra indicator clears the 5 pp + side-split bar; strongest hints ATR-percentile quiet 55.6% vs volatile 31.5% (p=0.014) and volume spike 45% vs thin 20.5% (p=0.031 whole book) are context only. Dashboard Journal tab added (`pressure.journal_read` + `_extra_indicators_series`, `?tab=journal`), like Simple/Boxes/Chart it restarts the dashboard only (`docs/AUTOSYNC.md`). No engine/filter/gate/exit/sizing change; gap-guard blocker unchanged. |
 | 2026-10-23 14:59 UTC (Manual Scalping workspace + refresh, **dashboard/journal-only; no runtime change**) | Owner approved a separate manual page. Built `/scalp` with the shared M1/M5/M15 chart, health context, costed risk/size calculator and a separate atomic self-reported JSON journal (`manual_scalp_journal.json`, git-ignored); no order route and no bot-ledger/state writes. Added `manual_scalp.py`, `scalp_template.py`, routes, operating guide and pure/Flask tests; autosync now restarts the dashboard for its helper modules too, never the engine. Snapshot refreshed to **696 closed**, **199 struct-stop-era trades** (55W/90L/53BE/1TIME), no open trade; guard PASS (0 inside), gap count **3/2**, handoff FRESH. Recorded n=139 judgement and gap-guard blocker unchanged. Pure calculator/journal, chart, existing-dashboard and route tests pass; full `tools/smoke_test.py` PASSED. |
 
-## 1. Where things stand (as of **2026-11-27 — collection 607; log through 2026-11-27 17:59:02 UTC; reversal-before-TP audit + Track-A enhancement backlog; market closed; no open paper trade**)
-**Stance:** paper-only. `TRADING_MODE = "FORWARD_TEST"`; no real order was placed and the LIVE gate is still **CLOSED**. Stop geometry remains **`SL_CLEAR_ATR = 0.5`**; the owner-signed `structstop1.5` pre-registration is still **not deployed**. `RR_TARGET = 1.5`, `BE_TRIGGER_R = 0.75`, `MAX_HOLD_MINUTES = 240`, the 30-min entries-only gap guard, and the B2/B3/B4 LIVE-path work are unchanged. **No code, strategy parameter, cost assumption, or ledger row changed this session (docs/planning only).** The registered **$0.40 cost assumption ($0.20/side) stays binding** through `2026-12-01 21:00 UTC`.
+## 1. Where things stand (2026-12-01, collection 634; data through 02:59 UTC)
 
-**The book:** **1,079 closed** (241W/474L/360BE/4TIME; **33.7% decisive [30.3–37.3]**; scratch 33.4%), engine ledger **$94.68**, true equity **$77.74** (drift $16.94), gross **−$422.26 (−$0.391/t, −0.075R/t)**, net **−$853.86 (−0.152R/t)** at the registered **$0.40** round trip (diagnostic only: **−$1,037.25** at the modelled all-in **$0.57**). Log 83,215 bars through `2026-11-27 17:59:02 UTC`; no open trade (`next_trade_num: 1080`). Last 100 (`#980..#1079`): `29W/39L/31BE/1TIME` (`42.6% dec`, `+$40.30` gross / `+$0.30` net at $0.40 — sampling variance inside one month). `check_data.py`: **0 fail / 9 documented warnings**; the machine snapshot in this file is **FRESH** after `--update`. The paper ledger remains an unedited counter; the signed policy remains **"no rebaseline ever — let it go negative"** (runway ≈ **112 trades / ~8.5 trading days** at $0.40, or diagnostic **~90 trades / ~6.8 days** at $0.57; 90% CI 108–1675).
+**Paper only:** `TRADING_MODE = "FORWARD_TEST"`; LIVE gate CLOSED (17 PASS / 0 TODO / 3 MANUAL). No strategy, runtime, cost, or ledger change. `SL_CLEAR_ATR = 0.5`, `CLEAR15_CUTOVER = None`; A2 requires a contemporaneous flat-host check. A local flat status is not host proof. No rebaseline ever; let the paper counter go negative.
 
-**Open experiment (observation only):** structural-stop era **`n=582`** (156W/263L/160BE/3TIME), decisive **37.2% [32.7–42.0]**, gross **−$103.45** (**−0.028R/trade** pressure-report scale; **−0.049R/t** runway scale), SL/day **5.98**, SL share **45.2%**, scratch **27.5%**, average SL **$6.22**, era DD **$207.87**. `BUY` (`n=246`) **33.3% / −$195.24 gross** vs `SELL` (`n=336`) **40.0% / +$91.79 gross** inside a **−$837/oz** gold decline (`$4,373.88 → $3,646.52`). Geometry guard **PASS**: 0 stops inside level, 81.6% level-bound, +0.50 ATR median clearance, 3.09 ATR median risk. The bar card reads B1/B2/B3/C1/C2/A4/A5 **OK** and both revert triggers (R4 ≤ −0.20R, R5 > 2.2× avg SL) are **clear**. The 10-19 judgement is closed; its lapsed n=150 arm is not reopened by later data. **No demonstrated edge after costs — the book is negative before costs.**
+**Book:** 1,103 closed (245W/483L/370BE/5TIME), decisive 33.7%, engine $71.22, true equity $54.29, net −$886.91 at $0.40 round trip. Era n=606, 37.0% decisive, gross −0.033R/trade (pressure scale), drawdown $207.87. Book negative before costs; no demonstrated edge. Estimated runway ~76 trades / 5.9 trading days at $0.40; ~61 / 4.8 at $0.57 diagnostic, highly uncertain. Structural stop check PASS, gap rides 10/2; prior judgement remains closed.
 
-**Gap rides:** registered count **9** (threshold 2), 1 reopen gapped through the stop (`#815 −$2.77`), **0** exits worse than the stop, 4 scratch stops, **0** weekend rides — recorded, not re-judged; the §7 judgement stays closed. The broker's daily break remains **`21:58→23:00` UTC** (`derive_daily_closure()`).
+**Feed:** trailing 14-day forensics reports two BOTH FEEDS DOWN intervals, Nov 26 19:27–20:55 and Nov 27 19:42–20:55 UTC, 0 exposed trades. The dates suggest holiday early closes but broker schedule and host logs have not been verified; the literal B5 no-hole test is **not clean**. Investigate before treating the prerequisite as satisfied. Earlier statements that this test is clean are historical. #819 remains not judgeable. See `docs/REVIEW-2026-12-01-collection-634-refresh.md` for evidence and correction.
 
-**A6 cost decision (unchanged, 2026-11-22):** **$0.40 round trip ($0.20/side) stays registered for the CURRENT `structstop1.5` window** — `PREREG-2026-10-26` §C override fires only above **$0.70** vs measured all-in **$0.57**. **$0.57 round trip ($0.285/side) applies to the NEXT window from `2026-12-01 21:00 UTC`** (`docs/REVIEW-2026-11-22-a6-cost-decision.md`, `docs/ANALYSIS-2026-11-22-a6-all-in-cost-model.md`).
-
-**Feed & Thanksgiving early close (`feed_forensics.py --days 14`):** flags **1 entry: `2026-11-26 19:27 → 20:55` (88 open min, 0 exposed trades)**. Checking `xm_data/quotes-2026-11-26.csv` confirms live ticks through `19:24:30` then `NOOFFSET` through `23:00:00` — the **2026-11-26 US Thanksgiving early market close**, outside `xm_quote_report.in_closed_window()`'s regular `20:55–23:10` rule, with **zero trades affected**. The three November outages (11-04/05/06; `#819` open and not judgeable) remain historical (`> 14 d` old). Host restart durability and the 48 h DEMO run remain operator actions.
-
-**Cost and clock:** quote coverage **42/14 complete UTC days and 5/2 weekends** — sample long met. Spread-only measured round trip **$0.55** mean/median on **501** matched trades, p90 $0.57 (`88,505` fresh EU-DST rows, 100.00% fit). Spec `2026-11-27 14:27:56 UTC`: **REAL**, 1:1000, build 6230, **IOC only**, min 0.01 / step 0.001 / max 50, spread 55 pts, swap long −69.5 / short +15.07 points.
-
-**NEW 2026-11-27 — Reversal-before-TP empirical audit & Track-A enhancement backlog (`docs/ANALYSIS-2026-11-27-reversal-pain-points.md`, `docs/EXECUTION-PLAN.md` §2j / §3 A9).** Audited why both automated and manual trades run into profit and reverse before TP on collection 607:
-1. **Pathwalk (`n=582`):** **54.3%** (`316/582`) hit `+0.75R` and armed BE (`62.2%` printed `>=+0.50R` on M1 bars), yet **50.6%** (`160/316`) reversed to `$0` BE (`48.1%` had printed `>=+1.00R`); **52.5%** (`138/263`) of SLs hit `>=+0.25R` first and `25.1%` snapped back to entry ≤15m (`87.9%` hit TP within 24h), while `34.6%` of TPs endured `>=0.50R` MAE. No-ratchet R:R sweeps (`0.75..2.00`) track coin-flip `1/(1+RR)` (`55.3%..33.9%`).
-2. **`structstop1.5` grown-sample update (`n=482`):** cooled from Oct 25's `43.1% / −0.000R` (`n=163`) to **`39.3% dec / −0.004R` (`+$3.60`) gross, `−0.061R` (`−$189.20`) @ `$0.40`, `−0.085R` (`−$271.14`) @ `$0.57`**. Still clears `0.5 ATR`, so G1/A2 holds, **but stop widening alone will not make M1 profitable**.
-3. **BE ratchet re-opened for post-`2026-12-01` planning (`n=599` vs `474`):** turning BE off adds **`+$245.51` net (`+$0.034R/t`) at `$0.40`** (`+$266.76` at `$0.57`) with **45% lower DD (`$222.7` vs `$404.0`)** mainly by ending `BE`→cooldown-clear churn (`−125` trades), and raises `structstop1.5` (`n=396`) by `+$0.041R/t` (`−$15.65` @ `$0.40`; `BE=1.0R` `+$2.50` @ `$0.40` / `−$71.28` @ `$0.57`). Every M1 variant still reads negative R/t after costs.
-4. **Inert M1 level test, macro bias, `16:00–17:59 UTC` chop:** `FLOOR_BUFFER_PCT=0.0020` (`~3.1–4.5 ATR`) passes ~80–89% of bars (`74–75%` of M1 box breaks revert ≤15m); `16:00–17:59 UTC` went `18.6% dec / −$152.65` across both `0.75R` eras (`BUY 10.3% dec`).
-5. **Queued in `EXECUTION-PLAN.md` §3 as `A9 (E1–E5)`:** **E1** offline MT5 M1 history dump (`mt5_history_dump.py` → `history_to_log.py` → `goldbot --bars`) for large-N `M15`/`H1` validation (`cost 2.3–3.6%` of 1R vs M1 `9–14%`; currently only `7`/`1` trades on the 88-day log); **E2** single-variable post-`2026-12-01` pre-registration candidate on `BE_TRIGGER_R` / cooldown-leak closure costed at `$0.57` RT; **E3** queued `0.25 ATR` level test (`PREREG-2026-10-15`); **E4** large-N OOS screens (`16:00–17:59 UTC`, HTF alignment); **E5** manual H1/H4 (`1R >= 10× cost`, `1:1–1:1.25` targets, no `<0.75R` ratchet) guardrails for A8.
-
-**Engine + readiness:** `live_readiness.py` = **17 PASS / 0 TODO / 3 MANUAL; LIVE GATE CLOSED** — unchanged. No engine/filter/dashboard code modified (`SL_CLEAR_ATR = 0.5`, `BE_TRIGGER_R = 0.75`, `$0.40` cost untouched).
-
-**Next queue:** **B5** remains the next open Track-B step and is a **host/operator action** (DEMO evidence + 48 h run + restart durability). **A2** awaits a verified flat host. **A6**'s `$0.57` cost floor starts `2026-12-01 21:00 UTC`. **A8** awaits the owner's manual rule + `>=100` §7 observations. **A9 / E1** (host MT5 history dump for large-N `M15`/`H1` `goldbot` testing) is the top offline research preparation item. Follow `docs/EXECUTION-PLAN.md`.
-### Definitions (binding)
-
-| Term | Meaning |
-|------|---------|
-| **Decisive WR** | TP / (TP + SL). **Excludes** BE and TIME. |
-| **BE exit** | Scratch: SL was ratcheted to entry; P&L ≈ $0. Neutral for WR, cooldown, daily breaker. |
-| **TIME exit** | Max-hold close (`MAX_HOLD_MINUTES`). Neutral bucket like BE (own counter; excluded from decisive WR; ignored by SL streak / daily breaker). |
-| **0.75R era** | Entries with `Entry_Time ≥ 2026-09-15 06:00 UTC` (PR #9 deploy). |
-| **Max-hold era** | Entries after max-hold deploy (~2026-09-21 06:00 UTC autosync). **No counter reset** — falsification bar stays on the whole 0.75R book. |
-| **Ratchet geometry** | Reconstruct original SL/TP from `ATR_At_Entry` when `Stop_Loss == Entry_Price` (never key only on `Exit_Reason == "BE"` — some TPs also show that geometry). |
-| **R/trade (Rmult)** | `Profit ÷ actual risk`. Actual risk = \|Entry − Stop\|, recovered from the **reward leg** (`\|TP − Entry\| ÷ 1.5`) on rows whose stop was ratcheted to entry — never from `Exit_Reason == "BE"` alone. `tools/strategy_lab.py` and `tools/win_rate_report.py` both do this. **Backward-compatible:** before 2026-10-05 the engine always set risk = 2·ATR, so `Profit ÷ (2·ATR_At_Entry)` gives the identical number on every historical row (that was the definition used in REVIEW-2026-10-05); the two only diverge once `SL_CLEAR_ATR` can bind. |
-| **Structural stop / level-bound** | The stop is set by the 20-bar level rather than by `ATR_SL_MULT·ATR` (replay share under the new rule: **80.2%**). Checkable on any era with `tools/check_structural_stop.py`. |
-| **Clearance** | ATR by which the stop sits BEYOND the tested level (positive = the level must break for the stop to print). Pre-2026-10-05 median was **−0.42 ATR** (i.e. inside, stop fires on a retest); the rule requires ≥ 0 always and ≥ `SL_CLEAR_ATR` when level-bound. |
-| **Session band** | Entry hour in UTC: "Asia/rollover" = 23:00–06:59; "London/NY" = 07:00–22:59. Named 2026-10-05 §5a; **downgraded later the same day** — costed/cascade-aware replay shows the gap collapses from 0.268R to 0.085R once the stop is structural (it was a proxy for stop geometry). Never a live gate. |
-| **Struct-stop era** | Entries ≥ **2026-10-06 03:00 UTC** (`strategy_lab.LIVE_CUTOVER` — the autosync deploy time; the 10-05 21:00 in older text was the plan, corrected 10-13). A real isolation window (the rule changed), unlike the max-hold deploy which did not reset the counter. Judge per `docs/ANALYSIS-2026-10-05-stop-loss-geometry.md` §7 at n≥100; n<60 is not a result in either direction. |
+**Next:** A2 requires verified flat host; B5 requires feed acceptance, host restart durability and DEMO evidence in a separate data directory. A9/E1 needs a host MT5 history dump; current M15/H1 samples are too small. A8 needs the owner's manual-rule definition. No gate has been bypassed. Cost decision: $0.40 remains the registered current-window yardstick; $0.57 for the next window from 2026-12-01 21:00 UTC must be registered before its first trade. Do not infer the pending experiment has started or been judged.
 
 ## 2. Bot in one paragraph
 
@@ -316,6 +285,9 @@ Stale-feed guard still active. Feed price scale is the **broker demo GOLD
 feed** (~4.4k), not spot XAUUSD.
 
 ## 4. Current risk gates (trade_filter.py)
+
+**2026-12-01 update:** collection 634 and the two unresolved feed intervals supersede older current-state numbers and claims of a clean B5 feed test below; see §1 and `docs/REVIEW-2026-12-01-collection-634-refresh.md`.
+
 
 **LIVE execution parity + reconciliation (B2/B3; no strategy variable changed).**
 The LIVE path mirrors the +0.75R ratchet at the broker (`TRADE_ACTION_SLTP`, only after `DONE`, only tighter)
@@ -433,6 +405,9 @@ entry guard / flat-before-close policy is a named candidate (§5a/REVIEW-10-05
 
 
 ## 5. Evidence base (don't re-derive)
+
+**2026-12-01 update:** collection 634 and the two unresolved feed intervals supersede older current-state numbers and claims of a clean B5 feed test below; see §1 and `docs/REVIEW-2026-12-01-collection-634-refresh.md`.
+
 
 Key documents:
 - **`docs/ANALYSIS-2026-11-28-volume-spike-localisation.md` (this update; owner ask, display-only):**
@@ -648,6 +623,9 @@ that doc):
 
 ## 6. Next steps (in order)
 
+**2026-12-01 update:** collection 634 and the two unresolved feed intervals supersede older current-state numbers and claims of a clean B5 feed test below; see §1 and `docs/REVIEW-2026-12-01-collection-634-refresh.md`.
+
+
 **2026-11-27 — canonical queue is `docs/EXECUTION-PLAN.md` (§2j & §3 A9); this section is the evidence/backlog.**
 The paper-ledger decision remains binding: no top-up and never a rebaseline (`docs/ANALYSIS-2026-10-30-simulated-equity-and-paper-runway.md` §8). At collection 607 (`true equity $77.74`) the read-only runway estimate is `≈112` trades / `~8.5` trading days at the registered `$0.40` (diagnostic at `$0.57`: `~90` trades / `~6.8` trading days; bootstrap 90% `108–1675`); a negative ledger is the chosen policy. **Do not edit `trades.csv` or `status.json` to reset it.**
 **§6 rule 1 / feed (2026-11-27):** `python3 tools/feed_forensics.py --days 14` on collection 607 flags **1 entry (`2026-11-26 19:27 → 20:55`, 88 open min, 0 exposed trades)** matching the **US Thanksgiving early market close** (`NOOFFSET` in `xm_data/quotes-2026-11-26.csv`, outside regular `20:55–23:10` rules — zero trades affected). The three November `BOTH FEEDS DOWN` outages remain historical (`> 14 d` old) and `#819` stays not judgeable. Host restart durability and the 48 h DEMO run remain operator actions — B5 remains a host/operator action.
@@ -669,7 +647,7 @@ bot file or open the gate, and `manual_plan.py` is in `autosync.sh`'s `DASH_CHAN
 the **dashboard** only. Tests: 39 hermetic + smoke **Scenario AE (main)**; the one deliberate duplication of
 engine logic (the observed daily break) is **pinned to `engine.derive_daily_closure`** by that scenario.
 `docs/MANUAL-TRADING.md`. The parallel session added the separate **🧾 Manual desk** tab (`?tab=desk`), the private §7 CSV template, the bot's open-paper-trade chart overlay and smoke **Scenario AF**; both read layers are in `autosync.sh`'s `DASH_CHANGED` and neither changes a strategy variable.
-**Track B:** B3 (magic-filtered startup adoption, duplicate prevention, deal-level realized P&L, persisted ticket↔trade-number mapping) is DONE (`docs/REVIEW-2026-11-06-b3-position-deal-reconciliation.md`); **B4 is DONE 2026-11-12** (`docs/ANALYSIS-2026-11-12-b4-live-order-safety.md`) — connection, broker volume/stops limits, leverage-aware margin and the 20%-of-1R cost veto. **B5 is next and it is a HOST/OPERATOR action**: DEMO-account evidence (fill, SL/TP, BE/time management, rejection, disconnect, restart, reconciliation, 48 h stable run) written to the repo's `docs/` as **DEMO-EVIDENCE.md** (a file to be created), on a **DEMO account with a separate data dir** — the captured spec says REAL. It cannot be produced from this checkout. **Precondition added 2026-11-22, MET on data 2026-11-26:** a 48 h run needs a feed that survives 48 h; `tools/feed_forensics.py` found **three `BOTH FEEDS DOWN` outages in six days** (11-04, 11-05, 11-06 — `docs/ANALYSIS-2026-11-22-feed-holes-november.md`), now older than 14 days, and the registered acceptance test (`--days 14` showing no `BOTH FEEDS DOWN` row) is **clean on the checked-in window**. Host restart durability and the 48 h DEMO run are still operator actions.
+**Track B:** B3 (magic-filtered startup adoption, duplicate prevention, deal-level realized P&L, persisted ticket↔trade-number mapping) is DONE (`docs/REVIEW-2026-11-06-b3-position-deal-reconciliation.md`); **B4 is DONE 2026-11-12** (`docs/ANALYSIS-2026-11-12-b4-live-order-safety.md`) — connection, broker volume/stops limits, leverage-aware margin and the 20%-of-1R cost veto. **B5 is next and it is a HOST/OPERATOR action**: DEMO-account evidence (fill, SL/TP, BE/time management, rejection, disconnect, restart, reconciliation, 48 h stable run) written to the repo's `docs/` as **DEMO-EVIDENCE.md** (a file to be created), on a **DEMO account with a separate data dir** — the captured spec says REAL. It cannot be produced from this checkout. **Precondition added 2026-11-22, MET on data 2026-11-26:** a 48 h run needs a feed that survives 48 h; `tools/feed_forensics.py` found **three `BOTH FEEDS DOWN` outages in six days** (11-04, 11-05, 11-06 — `docs/ANALYSIS-2026-11-22-feed-holes-november.md`), now older than 14 days, and the registered acceptance test (`--days 14` showing no `BOTH FEEDS DOWN` row) was clean on collection 598 but is **not clean on collection 634**. Host restart durability and the 48 h DEMO run are still operator actions.
 `python3 tools/live_readiness.py` reports **17 PASS / 0 TODO / 3 MANUAL → LIVE GATE CLOSED**. **No code TODO remains**; cost model (analysis done, promotion needs demo fills or a broker statement), DEMO evidence, and independent edge are the MANUAL items, and a green scorecard is not permission. No host verification, LIVE arming, real order, or second strategy variable.
 
 **Telegram routing + session watch plan (2026-10-23): owner sign-off, then a normal deploy.**
