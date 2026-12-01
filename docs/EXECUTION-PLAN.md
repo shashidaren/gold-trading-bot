@@ -1,5 +1,7 @@
 # Gold bot execution plan — “follow execution plan”
 
+**2026-12-01 current refresh:** collection 634; see §2k and `docs/REVIEW-2026-12-01-collection-634-refresh.md`. Two unresolved feed intervals mean B5's literal trailing-14-day no-hole condition is not clean; historical claims below are not current. A2 remains host-blocked. No strategy step was deployed or judged.
+
 **Status:** living session queue — re-based **2026-11-27** on collection 607 (data through `2026-11-27 17:59:02 UTC`);
 §2/§2b refreshed 2026-10-27, §2c 2026-10-28, §2d 2026-10-30 (paper-ledger decision: **no top-up / no rebaseline**),
 §2e 2026-11-06, §2f 2026-11-12, §2g 2026-11-22, §2h 2026-11-22 (A6 decision), §2i 2026-11-26, **§2j 2026-11-27 (this update)**. **G1 is SIGNED (2026-10-27, branch A):** A1 is DONE; **A2 remains
@@ -378,6 +380,12 @@ Read with §2–§2i; a current-state refresh, empirical audit of trades reversi
 
 ---
 
+### 2k. Refresh 2026-12-01 (collection 634)
+
+1,103 closed, decisive 33.7%, true equity $54.29, net −$886.91 at $0.40; era n=606, decisive 37.0%, gross −0.033R/t (pressure scale). Structural-stop PASS; LIVE gate 17/0/3 CLOSED. `feed_forensics --days 14` reports two BOTH FEEDS DOWN intervals on Nov 26 and 27, 161 minutes total, zero exposed. Holiday closure is plausible but unconfirmed: broker schedule and host logs are needed; literal B5 feed acceptance is not clean. No experiment or judgement was started. Details and test results: `docs/REVIEW-2026-12-01-collection-634-refresh.md`.
+
+---
+
 ## 3. The queue
 
 **Selection rule:** ritual first (§5), then the lowest-numbered step whose gate is met. Tracks A (strategy evidence) and B (execution engineering) run in parallel; a blocked step never blocks the other track. Track C is the final go/no-go.
@@ -391,6 +399,8 @@ Read with §2–§2i; a current-state refresh, empirical audit of trades reversi
 | Result | All met. **No runtime strategy change, no deploy, no real order.** |
 
 ### Track A — evidence and the open strategy experiment
+
+**2026-12-01:** A2 remains host-blocked; no registered strategy step completed in this refresh. A9/E1 still needs the host history dump.
 
 | ID | Gate / when | Work | Completion test | Blocker |
 |---|---|---|---|---|
@@ -414,7 +424,7 @@ Every step must move at least one `live_readiness.py` check from TODO to PASS **
 | **B2** | **DONE 2026-10-28** | Choice recorded first (**implement, no divergence**): `docs/DECISION-2026-10-28-b2-broker-be-and-time-stop.md`. Broker-side **BE ratchet** (`TRADE_ACTION_SLTP` at +0.75R, stop to entry, only after `DONE`) **and** the 240-min **time stop** (market close by ticket), plus the LIVE fill state both rules need, restart persistence and a reconcile-pending block on new exposure. B3 later replaced quote-based time-stop booking with actual deal-history accounting. | **MET:** `live_readiness.py` `broker_be` + `broker_time_stop` PASS (now call-graph checks, not substring checks); **19** fake-MT5 tests in `tools/test_live_manage.py`; **Scenario AC** (12 checks) in `smoke_test.py`; smoke A–AB unchanged; scorecard **11 PASS / 6 TODO / 3 MANUAL**, gate CLOSED. Evidence: `docs/REVIEW-2026-10-28-b2-broker-be-time-stop.md`. | — (closed; followed by B3, now done) |
 | **B3** | **DONE 2026-11-06** | Startup adopts one valid strategy position by magic; order path reconciles before exposure; realized P&L comes from broker `history_deals_get`; ticket↔trade number persists; ambiguous states fail closed. | **MET:** `position_reconcile` + `deal_reconcile` PASS through the LIVE call graph; 25 fake-MT5 tests (including query-failure, restart, and idempotency); smoke Scenario AC uses actual deal accounting. | — |
 | **B4** | **DONE 2026-11-12** | **Pre-order safety:** `terminal_info().connected` **+** `trade_allowed`; `volume_min`/`volume_step`/**`volume_max`** and `trade_stops_level`/`freeze_level` from the live spec; leverage-aware free-margin check via `order_calc_margin()`; and a **spread-as-%-of-R** veto (measured $0.55 is ~9% of median 1R, up to 24.5% of the smallest). | **MET:** `disconnect_safety`, `sizing_limits`, `cost_guard` PASS through the call graph; **28** hermetic tests (`tools/test_live_safety.py`); **smoke Scenario AD** (11 checks, every refusal sends nothing); every guard re-pinned to go red if disconnected; paper path byte-identical. Scorecard **17 PASS / 0 TODO / 3 MANUAL**, gate CLOSED. Evidence: `docs/ANALYSIS-2026-11-12-b4-live-order-safety.md`. | — (closed; followed by B5, host-only) |
-| **B5** | **B2–B4 DONE → next open step**, but **precondition added 2026-11-22** | **DEMO-account** evidence on the host: fill (IOC), SL/TP, BE/time management, rejection handling, disconnect, restart, reconciliation, kill switch, and 48 h of stable running. Use a DEMO account and a separate data dir — the captured spec says REAL. | `docs/DEMO-EVIDENCE.md` (**new file to be created**, redacted) exists; `live_readiness.py` `demo_evidence` PASS. | **HOST/operator action** — cannot be done from the repo checkout. **New precondition:** a 48 h run needs a feed that survives 48 h, and three `BOTH FEEDS DOWN` outages hit in six days (11-04, 11-05, 11-06). Fix restart durability first; `python3 tools/feed_forensics.py` is the acceptance test (`docs/ANALYSIS-2026-11-22-feed-holes-november.md`). **2026-11-26:** `--days 14` cleared the November outages; **2026-11-27:** `--days 14` flags only `2026-11-26 19:27 → 20:55` (88 open min, 0 exposed trades, US Thanksgiving early-close `NOOFFSET` in `xm_data`). Host restart durability + the 48 h DEMO run remain operator actions and `demo_evidence` stays MANUAL. |
+| **B5** | **B2–B4 DONE → next open step; 2026-12-01 feed acceptance NOT CLEAN** (two unresolved intervals, see §2k), **precondition added 2026-11-22** | **DEMO-account** evidence on the host: fill (IOC), SL/TP, BE/time management, rejection handling, disconnect, restart, reconciliation, kill switch, and 48 h of stable running. Use a DEMO account and a separate data dir — the captured spec says REAL. | `docs/DEMO-EVIDENCE.md` (**new file to be created**, redacted) exists; `live_readiness.py` `demo_evidence` PASS. | **HOST/operator action** — cannot be done from the repo checkout. **New precondition:** a 48 h run needs a feed that survives 48 h, and three `BOTH FEEDS DOWN` outages hit in six days (11-04, 11-05, 11-06). Fix restart durability first; `python3 tools/feed_forensics.py` is the acceptance test (`docs/ANALYSIS-2026-11-22-feed-holes-november.md`). **2026-11-26:** `--days 14` cleared the November outages; **2026-11-27:** `--days 14` flags only `2026-11-26 19:27 → 20:55` (88 open min, 0 exposed trades, US Thanksgiving early-close `NOOFFSET` in `xm_data`). Host restart durability + the 48 h DEMO run remain operator actions and `demo_evidence` stays MANUAL. |
 | **B6** | B5 done | Ops runbook: `GOLD_LIVE_ARMED=1`, `LIVE_HALT` kill-switch drill, service/user separation, monitoring/alerts, rollback, and a written “who can arm it” rule. | dated `docs/RUNBOOK-LIVE.md` (**new file to be created**) + a drill log; no credential in Git. | none |
 
 ### Track C — the only path to a live pilot
@@ -489,7 +499,7 @@ If code changed, also: `python3 tools/smoke_test.py`, `python3 tools/test_manual
 3. Track A in order (A1 → A5), unless blocked by G1 or a host action.
 4. Track B in order (B2 → B6), one `live_readiness.py` check at a time. B2–B4 are done; **B5 is a host/operator
    action** (DEMO account + separate data dir) and must be reported as the exact blocker, not simulated. **2026-11-26:**
-   its registered *data* precondition (`feed_forensics.py --days 14` clean) is MET on checked-in data; that removes
+   its registered *data* precondition (`feed_forensics.py --days 14` clean) was met on collection 598, but is **not clean on collection 634** (§2k); that removes
    neither the host-durability verification nor the 48 h DEMO run. Both 2026-11-26 manual-trading aids are display-only
    and move no queue gate.
 5. A6/A8 (cost sample, private observation log) whenever their data arrives.

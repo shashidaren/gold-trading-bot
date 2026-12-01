@@ -843,3 +843,8 @@ Unchanged: `SL_CLEAR_ATR = 0.5`, `CLEAR15_CUTOVER = None`, `BE_TRIGGER_R = 0.75`
 `RR_TARGET = 1.5`, `MAX_HOLD_MINUTES = 240`, registered `$0.40` cost, `TRADING_MODE =
 "FORWARD_TEST"`, LIVE gate 17 PASS / 0 TODO / 3 MANUAL CLOSED, every ledger row. Evidence:
 `docs/ANALYSIS-2026-11-28-volume-spike-localisation.md`.
+
+
+## 2026-12-01 — collection 634 refresh
+
+Paper only; no runtime change. Feed forensics reports two unresolved Nov 26/27 holes, zero exposed; the literal B5 14-day no-hole test is not clean. A2 and B5 remain host-blocked. Details, metrics and tests: `docs/REVIEW-2026-12-01-collection-634-refresh.md`.
