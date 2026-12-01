@@ -2442,3 +2442,5 @@ Timestamp,Reason,Price,ATR
 2026-11-30 16:04:01,SL Cooldown: 11 min remaining,3639.61,2.72
 2026-11-30 16:05:01,SL Cooldown: 10 min remaining,3640.03,2.71
 2026-11-30 16:12:01,SL Cooldown: 3 min remaining,3637.95,2.54
+2026-12-01 01:38:06,ATR too high - News volatility (4.77 > 4.5),3604.92,4.77
+2026-12-01 01:40:05,ATR too high - News volatility (4.81 > 4.5),3606.19,4.81
