@@ -348,7 +348,7 @@ class SenderTests(unittest.TestCase):
             os.environ.pop(var, None)
         ok, detail = BA.send_telegram("hello")
         self.assertFalse(ok)
-        self.assertIn("not set", detail)
+        self.assertIn("only autosync", detail)
 
     def test_the_digest_never_leaks_a_token_and_names_the_state(self):
         os.environ.pop("TELEGRAM_BOT_TOKEN", None)
@@ -482,26 +482,21 @@ class EnvFileTests(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stderr)
         return res.stdout.strip().splitlines()[-1]
 
-    def test_the_autosync_digest_finds_the_pair_in_the_env_file(self):
+    def test_quiet_reports_disabled_regardless_of_credentials(self):
+        expected = "box alerts: disabled (only autosync sends Telegram notifications)"
         root = write_root(wide_tape(break_close=None),
                           env_text="TELEGRAM_BOT_TOKEN=123:SECRET\nTELEGRAM_CHAT_ID=42\n")
-        line = self.run_quiet(root)
-        self.assertNotIn("not configured", line)
-        self.assertIn("Telegram pair found", line)
-        self.assertIn("notifier not running", line)        # nothing ever looped here
-        self.assertNotIn("SECRET", line)
-        with open(os.path.join(root, ".env"), "a") as f:   # the off switch, same file
-            f.write("GOLD_BOX_ALERTS=0\n")
-        self.assertEqual(self.run_quiet(root), "box alerts: disabled (GOLD_BOX_ALERTS=0)")
+        self.assertEqual(self.run_quiet(root), expected)
+        root2 = write_root()
+        self.assertEqual(self.run_quiet(root2, "--env-file", os.devnull), expected)
 
-    def test_without_a_pair_it_says_where_it_looked(self):
-        root = write_root(wide_tape(break_close=None))
-        line = self.run_quiet(root)
-        self.assertIn("not configured", line)
-        self.assertIn(os.path.join(root, ".env"), line)
-        # --env-file /dev/null = environment only, whatever the data dir holds
-        root2 = write_root(env_text="TELEGRAM_BOT_TOKEN=1:x\nTELEGRAM_CHAT_ID=2\n")
-        self.assertIn("not configured", self.run_quiet(root2, "--env-file", os.devnull))
+    def test_sender_never_calls_network_even_with_credentials(self):
+        from unittest.mock import patch
+        with patch.object(BA.urllib.request, "urlopen") as post:
+            ok, detail = BA.send_telegram("hello", token="token", chat_id="42")
+        self.assertFalse(ok)
+        self.assertIn("only autosync", detail)
+        post.assert_not_called()
 
 
 # ─────────────────────────────────── liveness: "pair found" is not "notifier running"
