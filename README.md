@@ -173,3 +173,12 @@ Document each review cycle as a new `docs/REVIEW-YYYY-MM-DD.md`, update
 **§1 is current-state only** — rewrite it in place and move the block it replaced to
 `docs/HANDOFF-HISTORY.md` (HANDOFF §11 rule 5; `handoff_check.py` fails on a truncated or
 renamed section).
+
+### Telegram notification policy
+
+Only autosync sends Telegram notifications (including its digest and incident reports).
+Engine trade, feed and risk messages, box alerts, watch plans and test messages are
+suppressed regardless of `GOLD_TELEGRAM_KINDS` or `GOLD_BOX_ALERTS`. Box dry-run
+previews remain available. The change takes effect after autosync successfully deploys
+and restarts the engine and any installed box-alert sidecar; until then the old running
+processes can still send messages. Check the deploy digest for restart failures.

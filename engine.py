@@ -1328,24 +1328,12 @@ class GoldEngine:
             print(f"Failed to write status.json: {e}")
 
     def send_telegram(self, text: str, kind: str = "trade"):
-        """Send one Telegram message, unless its KIND is filtered out.
+        """Engine notifications are disabled; autosync is the sole Telegram sender.
 
-        Filtering is silent by design (a suppressed skip must not become a print
-        flood instead); the engine still prints the skip line that matters and
-        still writes every event to its CSV. See TELEGRAM_KINDS above.
+        Keep the call sites for their existing event and risk handling, without
+        allowing environment settings to re-enable individual messages.
         """
-        if not notify_enabled(kind):
-            return
-        if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
-            return
-        try:
-            requests.post(
-                f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
-                json={"chat_id": str(TELEGRAM_CHAT_ID), "text": text, "parse_mode": "Markdown"},
-                timeout=4,
-            )
-        except Exception as e:
-            print(f"Telegram failed: {e}")
+        return
 
     def feed_stale_seconds(self, now_mono: float = None) -> float:
         """Seconds since the last price event (0.0 while the feed is fresh)."""
