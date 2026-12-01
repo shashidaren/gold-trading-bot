@@ -3196,12 +3196,11 @@ check("X: a typo falls back to everything rather than silently muting the bot",
       engine.notify_kinds({"GOLD_TELEGRAM_KINDS": "trades,exits"}) == set(engine.TELEGRAM_KINDS))
 check("X: all five kinds exist and are distinct",
       engine.TELEGRAM_KINDS == ("trade", "exit", "skip", "risk", "feed"))
-check("X: notify_enabled() is the same decision the sender uses",
+check("X: legacy routing helper parses kinds",
       engine.notify_enabled("skip", {"GOLD_TELEGRAM_KINDS": "feed"}) is False
       and engine.notify_enabled("feed", {"GOLD_TELEGRAM_KINDS": "feed"}) is True)
 
-# X2: send_telegram actually drops a filtered message (and never raises), and still
-# sends every kind when the knob is unset. requests is stubbed at the top of this file.
+# X2: engine notifications stay disabled regardless of the old routing knob.
 _sent_posts = []
 _orig_post = engine.requests.post
 engine.requests.post = lambda *a, **k: _sent_posts.append(k.get("json") or {})
@@ -3214,14 +3213,14 @@ try:
     _eng_x.send_telegram("skipped setup", kind="skip")
     check("X: a filtered kind sends nothing", _sent_posts == [])
     _eng_x.send_telegram("feed recovered", kind="feed")
-    check("X: an allowed kind still sends", len(_sent_posts) == 1)
+    check("X: an allowed kind is suppressed", len(_sent_posts) == 0)
     os.environ["GOLD_TELEGRAM_KINDS"] = "none"
     for _k in engine.TELEGRAM_KINDS:
         _eng_x.send_telegram(f"msg {_k}", kind=_k)
-    check("X: GOLD_TELEGRAM_KINDS=none mutes every kind", len(_sent_posts) == 1)
+    check("X: GOLD_TELEGRAM_KINDS=none mutes every kind", len(_sent_posts) == 0)
     os.environ.pop("GOLD_TELEGRAM_KINDS")
     _eng_x.send_telegram("trade alert", kind="trade")
-    check("X: unset sends again (default behaviour preserved)", len(_sent_posts) == 2)
+    check("X: unset still suppresses notifications", len(_sent_posts) == 0)
 finally:
     engine.requests.post = _orig_post
     engine.TELEGRAM_BOT_TOKEN, engine.TELEGRAM_CHAT_ID = _orig_token, _orig_chat

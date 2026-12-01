@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""box_alert.py — a Telegram notice when the box-watch conditions line up.
+"""box_alert.py — box-watch previews; Telegram sending is disabled.
+
+Only autosync sends Telegram notifications. Dry-run previews remain available.
 
 Owner ask (2026-10-21): "maybe also include a telegram message once we get good
 indicators."
@@ -320,28 +322,8 @@ def record_send(state, decision, now=None):
 
 # ────────────────────────────────────────────────────────────────────────── the send
 def send_telegram(text, token=None, chat_id=None, timeout=SEND_TIMEOUT):
-    """One POST to the Telegram Bot API. Returns (ok, detail). Stdlib only.
-
-    No parse_mode: the message is plain text on purpose, so a level like
-    `4132.21_5` can never be mangled by Markdown escaping.
-    """
-    token = token or os.getenv("TELEGRAM_BOT_TOKEN")
-    chat_id = chat_id or os.getenv("TELEGRAM_CHAT_ID")
-    if not token or not chat_id:
-        return False, "TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set"
-    payload = json.dumps({"chat_id": str(chat_id), "text": text,
-                          "disable_web_page_preview": True}).encode()
-    req = urllib.request.Request(
-        f"https://api.telegram.org/bot{token}/sendMessage", data=payload,
-        headers={"Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = json.loads(resp.read().decode("utf-8", "replace") or "{}")
-        if body.get("ok"):
-            return True, "sent"
-        return False, f"telegram said: {body.get('description', 'unknown error')}"
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as exc:
-        return False, f"telegram request failed: {exc}"
+    """Box and watch-plan Telegram messages are disabled (autosync only)."""
+    return False, "disabled: only autosync sends Telegram notifications"
 
 
 def alerts_enabled(env=None):
@@ -575,14 +557,7 @@ def main(argv=None):
         return rc
 
     if args.quiet:
-        decision = None
-        try:
-            decision = read_decision(log_file=args.log, status_file=args.status,
-                                     trades_file=args.trades, spread=args.spread)
-        except Exception as exc:
-            print(f"box alerts: report failed to run ({exc})")
-            return 0
-        print(digest_line(load_state(args.state), decision, env_file=args.env_file))
+        print("box alerts: disabled (only autosync sends Telegram notifications)")
         return 0
 
     if args.loop:
