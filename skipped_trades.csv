@@ -2484,3 +2484,15 @@ Timestamp,Reason,Price,ATR
 2026-12-02 17:48:08,SL Cooldown: 14 min remaining,3649.18,1.49
 2026-12-02 17:49:08,SL Cooldown: 13 min remaining,3649.31,1.51
 2026-12-02 17:51:08,SL Cooldown: 11 min remaining,3649.18,1.45
+2026-12-03 00:40:05,SL Cooldown: 21 min remaining,3645.24,2.11
+2026-12-03 00:43:05,SL Cooldown: 18 min remaining,3644.02,2.05
+2026-12-03 00:48:05,SL Cooldown: 13 min remaining,3644.89,1.88
+2026-12-03 00:49:05,SL Cooldown: 12 min remaining,3644.48,1.90
+2026-12-03 00:52:05,SL Cooldown: 9 min remaining,3645.69,1.78
+2026-12-03 01:49:06,SL Cooldown: 54 min remaining (2 consecutive SLs -> 60m cooldown),3645.15,3.34
+2026-12-03 02:19:06,SL Cooldown: 24 min remaining (2 consecutive SLs -> 60m cooldown),3659.92,4.01
+2026-12-03 02:29:06,SL Cooldown: 14 min remaining (2 consecutive SLs -> 60m cooldown),3662.26,2.92
+2026-12-03 02:30:06,SL Cooldown: 13 min remaining (2 consecutive SLs -> 60m cooldown),3662.25,2.92
+2026-12-03 02:32:07,SL Cooldown: 11 min remaining (2 consecutive SLs -> 60m cooldown),3663.18,2.78
+2026-12-03 02:37:07,SL Cooldown: 6 min remaining (2 consecutive SLs -> 60m cooldown),3662.35,2.94
+2026-12-03 02:38:07,SL Cooldown: 5 min remaining (2 consecutive SLs -> 60m cooldown),3664.32,3.05
