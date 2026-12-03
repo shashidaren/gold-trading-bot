@@ -12,6 +12,18 @@ the same commit (HANDOFF §11 rule 5). Never edit a historical block to change a
 block or a REVIEW instead; that is what makes this file trustworthy. (Created 2026-10-15, when §1 was
 223 lines and 92% of it was history no session had pruned.)
 
+## Replaced 2026-12-02 — HANDOFF §1 as of 2026-12-01 (collection 634)
+
+### Where things stand (as of **2026-12-01 — collection 634; data through 2026-12-01 02:59 UTC**)
+
+**Paper only:** `TRADING_MODE = "FORWARD_TEST"`; LIVE gate CLOSED (17 PASS / 0 TODO / 3 MANUAL). No strategy, runtime, cost, or ledger change. `SL_CLEAR_ATR = 0.5`, `CLEAR15_CUTOVER = None`; A2 requires a contemporaneous flat-host check. A local flat status is not host proof. No rebaseline ever; let the paper counter go negative.
+
+**Book:** 1,103 closed (245W/483L/370BE/5TIME), decisive 33.7%, engine $71.22, true equity $54.29, net −$886.91 at $0.40 round trip. Era n=606, 37.0% decisive, gross −0.033R/trade (pressure scale), drawdown $207.87. Book negative before costs; no demonstrated edge. Estimated runway ~76 trades / 5.9 trading days at $0.40; ~61 / 4.8 at $0.57 diagnostic, highly uncertain. Structural stop check PASS, gap rides 10/2; prior judgement remains closed.
+
+**Feed:** trailing 14-day forensics reports two BOTH FEEDS DOWN intervals, Nov 26 19:27–20:55 and Nov 27 19:42–20:55 UTC, 0 exposed trades. The dates suggest holiday early closes but broker schedule and host logs have not been verified; the literal B5 no-hole test is **not clean**. Investigate before treating the prerequisite as satisfied. Earlier statements that this test is clean are historical. #819 remains not judgeable. See `docs/REVIEW-2026-12-01-collection-634-refresh.md` for evidence and correction.
+
+**Next:** A2 requires verified flat host; B5 requires feed acceptance, host restart durability and DEMO evidence in a separate data directory. A9/E1 needs a host MT5 history dump; current M15/H1 samples are too small. A8 needs the owner's manual-rule definition. No gate has been bypassed. Cost decision: $0.40 remains the registered current-window yardstick; $0.57 for the next window from 2026-12-01 21:00 UTC must be registered before its first trade. Do not infer the pending experiment has started or been judged.
+
 ## Replaced 2026-12-01 — HANDOFF §1 as of 2026-11-27 (collection 607)
 
 ### Where things stand (as of **2026-11-27 — collection 607; log through 2026-11-27 17:59:02 UTC; reversal-before-TP audit + Track-A enhancement backlog; market closed; no open paper trade**)

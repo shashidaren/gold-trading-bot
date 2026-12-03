@@ -1,0 +1,31 @@
+# Review: collection 648, 2026-12-02
+
+Snapshot through 2026-12-02 20:59 UTC; session approximately 22:30 UTC. Paper only; no runtime, strategy, order, ledger or cost-assumption change. This checkout cannot verify the production host.
+
+## Ask and selection
+
+The owner asked whether the readiness view's pending actions could be completed today. They cannot: the gate is **17 PASS / 0 TODO / 3 MANUAL** — there is no code TODO left, and every pending item is host/operator evidence (A2 flat-host deploy, B5 demo evidence + feed acceptance) or time-based evidence (edge window) that no code change from a checkout can promote. The executable-today work was therefore (1) the ritual refresh after collection 648 landed — the HANDOFF machine snapshot was **STALE (5 problems)** against collection 634 — and (2) a dated host/owner action checklist so a host session can execute A2/B5 without re-deriving their preconditions: `docs/CHECKLIST-2026-12-02-host-actions.md`. No gated strategy step was completed; no gate was bypassed.
+
+## Ritual and numbers
+
+`check_data.py`: **0 fail / 9 warn**. `handoff_check.py`: **STALE** (era n 606→637, era outcomes, log bars 84,932→87,390, last bar +42 h, skip rows 2,445→2,485) → `--update` + §1 rewritten in place (the replaced block archived to `docs/HANDOFF-HISTORY.md` per §11 rule 5). `check_structural_stop.py`: **PASS** — post-cutover n=637, **0** stops inside the level, 81.6% level-bound, median clearance +0.50 ATR, median risk 3.10 ATR; the #498/#499 deploy bracket is unchanged. `check_gap_rides.py`: registered count **10 vs threshold 2 → REACHED** (unchanged since 12-01): 1 reopen gapped through the stop (#815 −$2.77), 0 exits worse than the stop, 4 scratch, 0 weekend rides — the 10-19 judgement stays closed and was not re-judged. `pressure_report.py --root . --era structstop`: era decisive **38.1% [33.8–42.7]**, gross −0.019R/t on the win_rate_report scale (−0.033R/t on the equity_runway/pressure scale), era DD **$207.87**, B1/B2/B3/C1/C2/A4/A5 all OK, revert triggers R4/R5/R7 clear. `win_rate_report.py`: **1,134 closed** (258W/492L/379BE/5TIME), decisive 34.4% [31.1–37.9], gross P/L −$394.62. `equity_runway.py`: engine ledger **$122.30**, true equity **$105.38**, net **−$848.22** at the registered $0.40; runway ≈**175 trades / ~13.2 trading days** to $0.00 (bootstrap 90%: 159–3,162) — an uncertain extrapolation, not a deadline; the no-rebaseline policy is unchanged. `xm_quote_report.py`: **48/14** complete UTC days + **6/2** weekends, sample target MET; 96,870 usable rows, median spread **$0.55** (p95 $0.57); spec captured **2026-12-02 20:28:56 UTC** — REAL, 1:1000, IOC only, swap long −69.5 / short +15.07 pts; the EU-DST offset rule fits **100.00%** of rows (US rule 85.76%). `live_readiness.py`: **17/0/3, LIVE gate CLOSED**. `momentum_regime.py` and `feed_forensics.py` ran as part of the ritual; see below.
+
+## Feed acceptance — still NOT clean
+
+`feed_forensics.py --days 14` on collection 648 reports the **same two unresolved `BOTH FEEDS DOWN` intervals** as the 12-01 refresh: 2026-11-26 19:27→20:55 (88 open min) and 2026-11-27 19:42→20:55 (73 open min) — 161 minutes total, **0 exposed trades**; price bars run 87,391 through 2026-12-02 20:59:01 and fresh quotes through 20:59:30 (lag 0.5 min). The Thanksgiving-date pattern is suggestive but unproven: the broker's published schedule and the host/feed logs are still required. B5's registered acceptance test stays **not clean**; these intervals must not be declared met or silently exempted. The older Nov 4–6 outages and the Sunday-reopen holes are now outside the 14-day window and remain historical; #819 stays not judgeable.
+
+## Window date gate — lapsed, nothing judged
+
+The structstop1.5 registration's PASS/FAIL date gate (**2026-12-01 21:00 UTC**, `docs/PREREG-2026-10-26-structstop1.5.md` §3) passed **before the window ever started**: A2 was never deployed, `CLEAR15_CUTOVER` remains `None`, and there are no structstop1.5-era entries. Per §3 ("Crossing n=150 *after* the date gate does **not** reopen PASS") and the 2026-10-20 lapsed-arm precedent, a window starting now **cannot produce a PASS**. Nothing was judged by the gate passing and no window auto-started. Before any A2 deployment recheck the owner must record a dated decision — deploy as registered with no reachable PASS, or re-register the re-opened arm as a new dated pre-registration (which per `docs/REVIEW-2026-11-22-a6-cost-decision.md` must specify **$0.57** = $0.285/side before its first trade). See `docs/CHECKLIST-2026-12-02-host-actions.md` §1; this review does not make that decision.
+
+## A2 / B5 — host actions, blockers unchanged
+
+A2 remains host-blocked: the local book is flat (no open trade at collection 648) but that is **not host evidence**; the one line may land only via the registered autosync merge while the production host is contemporaneously verified flat, with the cutover being that merge's commit time. B5 remains host/operator-only: feed acceptance (above), host restart durability, and a 48 h DEMO run on a separate data directory (the captured spec says REAL) producing `docs/DEMO-EVIDENCE.md`. Both are now written out step-by-step in the checklist, together with the downstream MANUAL items (`cost_model` can be promoted from the same demo fills or a broker statement; `edge_evidence` needs a completed pre-registered window) and the owner-only backlog (A8 manual rule, E2 re-registration candidate, next-window $0.57 registration, G2).
+
+## Verification
+
+Docs-only session: no engine/trade_filter/dashboard/parameter/cost/ledger file was touched. `tools/smoke_test.py` **PASSED** (scenarios A–AF); `goldbot` unit suite **64 OK**; `test_live_readiness` **25 OK**, `test_live_safety` **28 OK**, `test_feed_forensics` **13 OK**, `test_cost_model` **19 OK**; `test_readiness_tab` ran 11 tests with the one known sandbox failure (DashboardWiringTests cannot import `dashboard.py` — Flask is missing here; no claim is made about its result on the host). `handoff_check.py` validates the file's structure and the machine snapshot (FRESH after `--update`).
+
+## Deployment
+
+No deployment. The documented autosync path remains the only route; do not bypass it with a raw pull or hand-edit `/opt/gold`. Host state and current service health were not verified from this checkout.
