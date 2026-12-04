@@ -2517,3 +2517,5 @@ Timestamp,Reason,Price,ATR
 2026-12-04 14:00:05,Blackout: NY Open & US High-Impact Macro Releases,3707.96,5.89
 2026-12-04 14:21:05,Blackout: NY Open & US High-Impact Macro Releases,3712.09,4.50
 2026-12-04 14:48:05,Blackout: NY Open & US High-Impact Macro Releases,3725.35,4.38
+2026-12-04 15:01:06,Blackout: NY Open & US High-Impact Macro Releases,3725.59,4.61
+2026-12-04 15:19:06,ATR too high - News volatility (4.59 > 4.5),3724.91,4.59
