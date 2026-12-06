@@ -20,22 +20,22 @@ from the first commit.
 <!-- HANDOFF-SNAPSHOT machine-checked by tools/handoff_check.py; refresh with --update -->
 | key | value |
 |---|---|
-| as_of_utc | 2026-12-02 20:59 |
-| data_collection | 648 |
-| closed_trades | 1134 |
-| outcomes | 258W/492L/379BE/5TIME |
-| decisive_wr_pct | 34.4 |
-| engine_ledger_usd | 122.30 |
-| true_equity_usd | 105.38 |
+| as_of_utc | 2026-12-04 21:57 |
+| data_collection | 676 |
+| closed_trades | 1180 |
+| outcomes | 270W/507L/398BE/5TIME |
+| decisive_wr_pct | 34.7 |
+| engine_ledger_usd | 155.43 |
+| true_equity_usd | 138.50 |
 | cost_usd_per_side | 0.20 |
-| net_pnl_usd_at_cost | -848.22 |
+| net_pnl_usd_at_cost | -833.50 |
 | cutover_utc | 2026-10-06 03:00 |
-| structstop_era_trades | 637 |
-| structstop_era_outcomes | 173W/281L/179BE/4TIME |
-| log_bars | 87390 |
-| log_last_bar_utc | 2026-12-02 20:59 |
-| skip_rows | 2485 |
-| open_trade | none |
+| structstop_era_trades | 683 |
+| structstop_era_outcomes | 185W/296L/198BE/4TIME |
+| log_bars | 90167 |
+| log_last_bar_utc | 2026-12-04 21:57 |
+| skip_rows | 2520 |
+| open_trade | BUY #1181 @ 3785.35 |
 <!-- /HANDOFF-SNAPSHOT -->
 
 This block is the **only machine-checked part of the file**: `python3 tools/handoff_check.py`
@@ -92,7 +92,7 @@ ritual before drawing any conclusion. The list below is the detailed version.
    trip on 486 matched trades); the sample target is long met. The registered **$0.40 stays binding** by
    the owner's 2026-11-22 decision, with **$0.57 deferred to the NEXT window from 2026-12-01 21:00 UTC** —
    see §1. Feed health is read minute-by-minute with `python3 tools/feed_forensics.py --days 14`
-   (clean on this snapshot); a cloned snapshot's "last bar ~1 h old" is the collection boundary, not an outage.
+   (three unresolved holes on collection 676; see §1); a cloned snapshot's "last bar ~1 h old" is the collection boundary, not an outage.
   The large-N history dump/convert/replay is still a first-run-on-the-box task:
   `docs/ACCELERATE-TESTING.md` §2. The dashboard's pressure/setup/location/feed panels are
   **display-only** (`docs/ANALYSIS-2026-10-16-dashboard-pressure.md`); since 2026-10-23 no dashboard
@@ -229,15 +229,15 @@ ritual before drawing any conclusion. The list below is the detailed version.
 | 2026-10-23 11:59 UTC (journal + indicator audit, **display-only; no runtime change**) | **695 closed** (140W/300L/253BE/2TIME, 31.8% dec [27.6–36.3], net −$649.24 at $0.40), **198 in struct-stop era** (55W/89L/53BE/1TIME, 38.2% [30.7–46.3], net −$131.63), BUY #697 open @ $4 027.91. `check_data` 0 fail/8 warn, `handoff_check` FRESH, `check_structural_stop` PASS (0 inside), `check_gap_rides` **3/2 REACHED** (+#687 SELL 2026-10-22, no gap-through). New `tools/journal.py` self-journal (BUY vs SELL, ATR/session/hour buckets, 11 lab indicators with Fisher p) + `docs/INDICATOR-AUDIT-2026-10-23.md` — no extra indicator clears the 5 pp + side-split bar; strongest hints ATR-percentile quiet 55.6% vs volatile 31.5% (p=0.014) and volume spike 45% vs thin 20.5% (p=0.031 whole book) are context only. Dashboard Journal tab added (`pressure.journal_read` + `_extra_indicators_series`, `?tab=journal`), like Simple/Boxes/Chart it restarts the dashboard only (`docs/AUTOSYNC.md`). No engine/filter/gate/exit/sizing change; gap-guard blocker unchanged. |
 | 2026-10-23 14:59 UTC (Manual Scalping workspace + refresh, **dashboard/journal-only; no runtime change**) | Owner approved a separate manual page. Built `/scalp` with the shared M1/M5/M15 chart, health context, costed risk/size calculator and a separate atomic self-reported JSON journal (`manual_scalp_journal.json`, git-ignored); no order route and no bot-ledger/state writes. Added `manual_scalp.py`, `scalp_template.py`, routes, operating guide and pure/Flask tests; autosync now restarts the dashboard for its helper modules too, never the engine. Snapshot refreshed to **696 closed**, **199 struct-stop-era trades** (55W/90L/53BE/1TIME), no open trade; guard PASS (0 inside), gap count **3/2**, handoff FRESH. Recorded n=139 judgement and gap-guard blocker unchanged. Pure calculator/journal, chart, existing-dashboard and route tests pass; full `tools/smoke_test.py` PASSED. |
 
-## 1. Where things stand (2026-12-02, collection 648; data through 20:59 UTC)
+## 1. Where things stand (2026-12-06, collection 676; data through 2026-12-04 21:57 UTC)
 
-**Paper only:** `TRADING_MODE = "FORWARD_TEST"`; LIVE gate CLOSED (17 PASS / 0 TODO / 3 MANUAL). No strategy, runtime, cost, or ledger change. `SL_CLEAR_ATR = 0.5`, `CLEAR15_CUTOVER = None` — the structstop1.5 window has **never started**, and its PASS/FAIL date gate (2026-12-01 21:00 UTC) passed without a deploy: nothing was judged, and per PREREG §3 + the 2026-10-20 lapsed-arm precedent a window starting now **cannot PASS**. Before any A2 deployment recheck the owner must record a dated decision — deploy as registered with no reachable PASS, or re-register the re-opened arm at $0.57: `docs/CHECKLIST-2026-12-02-host-actions.md` §1. A local flat status is not host proof. No rebaseline ever; let the paper counter go negative.
+**Paper only:** `TRADING_MODE = FORWARD_TEST`; LIVE gate CLOSED (17 PASS / 0 TODO / 3 MANUAL). `SL_CLEAR_ATR = 0.5`, `CLEAR15_CUTOVER = None`; the 1.5 window never started and its date gate lapsed without a judgment. Before A2, a dated owner decision and contemporaneous host-flat verification are required; see `docs/CHECKLIST-2026-12-02-host-actions.md` §1. The checkout itself shows BUY #1181 open, not evidence of current host status. No rebaseline ever.
 
-**Book:** 1,134 closed (258W/492L/379BE/5TIME), decisive 34.4%, engine $122.30, true equity $105.38, net −$848.22 at $0.40 round trip. Era n=637 (173W/281L/179BE/4TIME), 38.1% decisive [33.8–42.7], gross −0.033R/trade (pressure scale), drawdown $207.87, guard PASS (0 inside level, 81.6% level-bound, +0.50 ATR, 3.10 ATR median risk). Book negative before costs; no demonstrated edge. Estimated runway ≈175 trades / ~13.2 trading days to $0.00 (bootstrap 90% 159–3,162), highly uncertain. Gap rides 10/2 REACHED (1 stop-through #815 −$2.77, 0 worse exits, 0 weekend rides); prior judgement remains closed.
+**Book:** 1,180 closed (270W/507L/398BE/5TIME), 34.7% decisive, engine ledger $155.43, true equity $138.50, net −$833.50 at $0.40 round trip. Existing structural-stop era n=683, 38.5% decisive [34.2–42.9], gross −0.010R/trade (pressure report's mean-risk scale; −0.026R on equity runway's per-trade-risk scale), drawdown $207.87. Geometry PASS: 0 inside level, 81.4% level-bound, +0.50 ATR median clearance, 3.08 ATR median risk. Gap rides 11/2 REACHED; old judgment remains closed. Book is negative before costs; no demonstrated edge. Runway ≈246 trades / 18.0 active trading days (90% bootstrap 241–5,011; 25% of draws no burn); not a deadline.
 
-**Feed:** trailing 14-day forensics still reports the same two unresolved BOTH FEEDS DOWN intervals (Nov 26 19:27–20:55, Nov 27 19:42–20:55; 161 open min total, 0 exposed trades). Broker schedule and host logs are still unverified, so the literal B5 no-hole test remains **not clean**. Quote logger: 48/14 complete days + 6/2 weekends (target MET), 96,870 usable rows, median spread $0.55; spec captured 2026-12-02 20:28:56 UTC (REAL, 1:1000, IOC; EU-DST fits 100.00% of rows). #819 remains not judgeable. See `docs/REVIEW-2026-12-02-collection-648-refresh.md`.
+**Feed:** trailing 14-day forensics reports three BOTH FEEDS DOWN intervals: Nov 26 19:27–20:55 (88 min), Nov 27 19:42–20:55 (73 min), and Dec 4 12:46–13:20 (34 min); 195 expected-open minutes, no exposed trades. Cause not established; B5's literal no-hole condition is not clean. Dec 4 quote rows continue but are STALE, so logger activity is not fresh quote evidence. Request host/feed logs and broker schedule; do not exempt intervals without evidence. Quote sample 51/14 complete days and 6/2 weekends, median $0.55. #819 remains unjudgeable.
 
-**Next:** the dated host/owner checklist is `docs/CHECKLIST-2026-12-02-host-actions.md` — A2 owner decision + flat-host deploy procedure; B5 feed acceptance (resolve the two Nov 26/27 intervals), restart durability and DEMO run in a separate data directory; downstream MANUAL items (`cost_model` via demo fills/broker statement, `edge_evidence` via a completed window); owner-only backlog (A8 manual rule, E2 re-registration candidate, next-window $0.57 registration, G2). No gate has been bypassed; no experiment has started or been judged. $0.40 remains the registered yardstick and $0.57 must be written into any next-window pre-registration before its first trade.
+**Next:** resolve the feed incident and demonstrate host restart durability, then B5's separate DEMO 48-hour evidence run when its feed precondition is met. A2 additionally needs the owner decision about the lapsed arm and verified flat host. See `docs/REVIEW-2026-12-06-collection-676-refresh.md`. No strategy, cost, order, or ledger changes; $0.57 is required in any next-window registration, not a retroactive edit.
 
 ## 2. Bot in one paragraph
 
@@ -286,6 +286,8 @@ Stale-feed guard still active. Feed price scale is the **broker demo GOLD
 feed** (~4.4k), not spot XAUUSD.
 
 ## 4. Current risk gates (trade_filter.py)
+
+**2026-12-06:** Risk rules unchanged; latest state and feed blockers are in §1 and `docs/REVIEW-2026-12-06-collection-676-refresh.md`.
 
 **2026-12-01 update:** collection 634 and the two unresolved feed intervals supersede older current-state numbers and claims of a clean B5 feed test below; see §1 and `docs/REVIEW-2026-12-01-collection-634-refresh.md`.
 
@@ -406,6 +408,8 @@ entry guard / flat-before-close policy is a named candidate (§5a/REVIEW-10-05
 
 
 ## 5. Evidence base (don't re-derive)
+
+**2026-12-06:** collection 676 is the current descriptive snapshot; older readings below are historical and do not reopen lapsed judgments. See `docs/REVIEW-2026-12-06-collection-676-refresh.md`.
 
 **2026-12-01 update:** collection 634 and the two unresolved feed intervals supersede older current-state numbers and claims of a clean B5 feed test below; see §1 and `docs/REVIEW-2026-12-01-collection-634-refresh.md`.
 
@@ -623,6 +627,8 @@ that doc):
   alone).
 
 ## 6. Next steps (in order)
+
+**2026-12-06 current:** Three unresolved both-feed holes, including Dec 4 12:46–13:20 UTC, prevent B5 feed acceptance. Investigate host/feed logs and restart durability before the separate DEMO run. A2 requires the owner decision on the lapsed registration and host-flat proof; the checkout has an open paper trade. Details: `docs/REVIEW-2026-12-06-collection-676-refresh.md`. Older notes below are historical.
 
 **2026-12-02 update:** collection 648 refresh — snapshot + §1 updated; **host/owner action checklist created: `docs/CHECKLIST-2026-12-02-host-actions.md`** (session record: `docs/REVIEW-2026-12-02-collection-648-refresh.md`). The two Nov 26/27 BOTH FEEDS DOWN intervals remain unresolved on the trailing window — **B5 feed acceptance is still not clean**. The structstop1.5 date gate (2026-12-01 21:00 UTC) passed **without a deploy**: nothing judged, the window never started, and a window starting now cannot PASS unless a new dated pre-registration is written (checklist §1 — owner decision required before any A2 merge). No strategy step was completed; no gate bypassed. The updates below remain historical evidence.
 
