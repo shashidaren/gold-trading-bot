@@ -55,6 +55,8 @@ After the deploy (not now):
 
 ## 3. B5 — DEMO-account evidence + 48 h stable run (host/operator)
 
+**2026-12-06 update:** collection 676 adds a third unresolved BOTH FEEDS DOWN interval, Dec 4 12:46–13:20 UTC (34 expected-open minutes, no exposed trades). Investigate host/terminal/feed logs around this interval as well as the older holiday intervals; quote logging continued with stale ticks. Cause is not established, and the 14-day test remains not clean. See `docs/REVIEW-2026-12-06-collection-676-refresh.md`.
+
 **Precondition 1 — feed acceptance (currently NOT clean):**
 
 - [ ] Obtain the broker's **published schedule** for 2026-11-26/27 (US-Thanksgiving early close) plus host/feed logs covering ~19:25–21:00 UTC on both days; confirm or refute that the two unresolved `BOTH FEEDS DOWN` intervals (2026-11-26 19:27→20:55, 88 open min; 2026-11-27 19:42→20:55, 73 open min; **0 exposed trades**) were holiday closures, not outages. Record the resolution in a dated note — do not silently exempt them.

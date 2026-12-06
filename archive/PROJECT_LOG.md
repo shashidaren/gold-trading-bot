@@ -852,3 +852,5 @@ Paper only; no runtime change. Feed forensics reports two unresolved Nov 26/27 h
 ## 2026-12-02 — collection 648 refresh + host/owner action checklist
 
 Paper only; no runtime change. Ritual refresh on collection 648 (1,134 closed, era n=637 at 38.1% decisive, net −$848.22 at $0.40; structural-stop guard PASS; gap rides 10/2 REACHED with the judgement closed). The two Nov 26/27 feed intervals remain unresolved — B5 feed acceptance still not clean. The structstop1.5 date gate (2026-12-01 21:00 UTC) passed without a deploy: nothing judged, the window never started, and a window starting now cannot PASS unless a new dated pre-registration is written. New: `docs/CHECKLIST-2026-12-02-host-actions.md` (A2 owner decision + flat-host deploy procedure; B5 preconditions + 48 h demo run; owner backlog). Details: `docs/REVIEW-2026-12-02-collection-648-refresh.md`.
+
+- 2026-12-06 — Collection 676 ritual: new Dec 4 shared-feed hole; B5 not clean, A2 lapsed-window decision and host-flat proof pending. Docs only; see docs/REVIEW-2026-12-06-collection-676-refresh.md.
