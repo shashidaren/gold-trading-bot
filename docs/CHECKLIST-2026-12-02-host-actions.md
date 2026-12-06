@@ -12,7 +12,7 @@
 - A flat local `status.json` is never host evidence; host-flat must be verified **on the host, at deploy time**.
 - The lapsed 2026-12-01 date gate judges nothing and starts nothing (§1).
 
-## 1. OWNER DECISION required before A2 may deploy (new — 2026-12-02)
+## 1. OWNER DECISION — option B selected 2026-12-06
 
 Facts, all dated:
 
@@ -23,12 +23,14 @@ Facts, all dated:
 Decision (owner; record in a dated `docs/REVIEW-YYYY-MM-DD-a2-window-decision.md` **before** any merge):
 
 - [ ] **Option A — deploy A2 as registered**, accepting that the window can only yield geometry (A1–A5), SCREEN (n≥100) and REVERT damage-trigger readings, with **no reachable PASS**; cost basis stays $0.40 per the frozen PREREG. Record why it still serves the owner's intent (G1 was signed for the clearance step, never as a PASS promise).
-- [ ] **Option B — do not deploy**; re-register the re-opened arm as a **new dated pre-registration** (the mechanism this repo allows), specifying $0.57 per the A6 decision, with its own window, date gates and §2-style freeze.
-- [ ] Link the decision from `docs/EXECUTION-PLAN.md` §3's A2/A5 rows.
+- [x] **Option B — do not deploy**; re-register the re-opened arm as a **new dated pre-registration** (the mechanism this repo allows), specifying $0.57 per the A6 decision, with its own window, date gates and §2-style freeze.
+- [x] Link the decision from `docs/EXECUTION-PLAN.md` §3's A2/A5 rows.
 
-**Do not merge the A2 line before this decision exists.** (This checklist presents the decision point; it does not make it.)
+**Decision recorded:** `docs/REVIEW-2026-12-06-a2-window-decision.md`. Do not deploy under the lapsed registration. A new registration and its own gates are required before any deployment.
 
-## 2. A2 — deploy the registered `SL_CLEAR_ATR = 1.5` (host; only after §1)
+## 2. Historical A2 procedure — not authorization to deploy
+
+**Option B selected:** the procedure below describes the old lapsed registration, not a current deploy instruction. A new dated registration must first be prepared and approved, and its own procedure and gates must govern. In particular the actual host autosync commit time cannot be known in advance; record the cutover after it occurs, never fabricate it.
 
 Preconditions:
 
@@ -54,6 +56,8 @@ After the deploy (not now):
 - [ ] SCREEN at n≥100; REVERT triggers per PREREG §5 (net ≤ −0.15R at n≥100; era DD > $250; avg SL > 2.2× $5.88; any post-change stop inside its level; 2+ post-change trades open across a daily/weekly closure). No re-slicing, no mid-window re-cost (the override fires only above $0.70).
 
 ## 3. B5 — DEMO-account evidence + 48 h stable run (host/operator)
+
+**2026-12-06 update:** collection 676 adds a third unresolved BOTH FEEDS DOWN interval, Dec 4 12:46–13:20 UTC (34 expected-open minutes, no exposed trades). Investigate host/terminal/feed logs around this interval as well as the older holiday intervals; quote logging continued with stale ticks. Cause is not established, and the 14-day test remains not clean. See `docs/REVIEW-2026-12-06-collection-676-refresh.md`.
 
 **Precondition 1 — feed acceptance (currently NOT clean):**
 
