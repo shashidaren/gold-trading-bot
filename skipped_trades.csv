@@ -2537,3 +2537,12 @@ Timestamp,Reason,Price,ATR
 2026-12-07 04:55:07,SL Cooldown: 13 min remaining (3 consecutive SLs -> 60m cooldown),3766.28,1.42
 2026-12-07 08:31:04,Blackout: London Open & Early Session Kill-Zone,3793.35,3.08
 2026-12-07 08:55:04,Blackout: London Open & Early Session Kill-Zone,3792.03,2.63
+2026-12-07 15:12:04,Blackout: NY Open & US High-Impact Macro Releases,3781.95,4.23
+2026-12-07 15:13:04,Blackout: NY Open & US High-Impact Macro Releases,3782.04,3.89
+2026-12-07 15:35:04,SL Cooldown: 46 min remaining (2 consecutive SLs -> 60m cooldown),3775.63,2.59
+2026-12-07 15:37:04,SL Cooldown: 44 min remaining (2 consecutive SLs -> 60m cooldown),3773.64,2.57
+2026-12-07 15:38:04,SL Cooldown: 43 min remaining (2 consecutive SLs -> 60m cooldown),3773.20,2.49
+2026-12-07 16:07:04,SL Cooldown: 14 min remaining (2 consecutive SLs -> 60m cooldown),3757.52,2.68
+2026-12-07 16:10:04,SL Cooldown: 11 min remaining (2 consecutive SLs -> 60m cooldown),3757.31,2.33
+2026-12-07 16:17:05,SL Cooldown: 4 min remaining (2 consecutive SLs -> 60m cooldown),3760.43,2.12
+2026-12-07 16:18:10,SL Cooldown: 3 min remaining (2 consecutive SLs -> 60m cooldown),3760.25,2.16
