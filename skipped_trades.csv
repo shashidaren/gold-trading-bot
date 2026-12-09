@@ -2563,3 +2563,8 @@ Timestamp,Reason,Price,ATR
 2026-12-08 15:11:04,Blackout: NY Open & US High-Impact Macro Releases,3781.74,2.96
 2026-12-08 15:12:04,Blackout: NY Open & US High-Impact Macro Releases,3782.00,3.00
 2026-12-08 15:13:04,Blackout: NY Open & US High-Impact Macro Releases,3781.39,2.99
+2026-12-09 00:39:02,SL Cooldown: 37 min remaining (5 consecutive SLs -> 60m cooldown),3769.68,1.70
+2026-12-09 00:41:02,SL Cooldown: 35 min remaining (5 consecutive SLs -> 60m cooldown),3770.05,1.69
+2026-12-09 00:43:07,SL Cooldown: 33 min remaining (5 consecutive SLs -> 60m cooldown),3769.22,1.68
+2026-12-09 00:47:07,SL Cooldown: 29 min remaining (5 consecutive SLs -> 60m cooldown),3770.59,1.62
+2026-12-09 00:52:07,SL Cooldown: 24 min remaining (5 consecutive SLs -> 60m cooldown),3770.76,1.49
