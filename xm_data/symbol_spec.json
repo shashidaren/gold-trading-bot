@@ -14,7 +14,7 @@
     "trade_expert": true,
     "trade_mode": 2
   },
-  "captured_utc": "2026-12-09 04:20:46",
+  "captured_utc": "2026-12-09 10:20:50",
   "decoded": {
     "account_kind": "REAL",
     "calc_mode": "CFD_LEVERAGE",
@@ -47,7 +47,7 @@
   "probes": {
     "calc_margin_usd_0.01lot": 3.7800000000000002,
     "calc_profit_usd_0.01lot_plus_1usd": 1.0,
-    "price_used": 3782.17
+    "price_used": 3779.46
   },
   "schema": 1,
   "spread_points_now": 55,
