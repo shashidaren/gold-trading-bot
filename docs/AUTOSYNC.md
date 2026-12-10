@@ -173,6 +173,23 @@ the quote logger exists, `xm_data/` is part of every data commit.)
   line also could not tell "pair found" from "notifier running". Both are fixed, as above. Advisory by design:
   it never blocks a deploy and never adds a ⚠️/🛑 line, even for `STOPPED`, because the notifier is opt-in and
   not part of the trading path.
+- **👤 owner reminder** — `tools/owner_reminder.py --quiet`: does the next execution-plan step need the
+  **owner** or the **host** (feed holes, stale handoff, standing A2/B5/A8 blockers)?
+  Owner ask 2026-12-10: *"a reminder in telegram, when u need my involvement can solve this."*
+  The tool never sends Telegram itself (only this script does) and holds no Telegram secret;
+  it reads only its `GOLD_OWNER_REMINDER*` knobs from `$GOLD_DATA_DIR/.env`.
+
+  | Text | Meaning | Action |
+  |---|---|---|
+  | `owner reminder: NEEDS YOU (feed, handoff) · LIVE 17 PASS / 0 TODO / 3 MANUAL · paper only` | the next step needs the owner/host; added to the incident block so Telegram sends **immediately** (buzz) | act on the linked docs (`docs/OWNER-REMINDER.md`); reply in chat when done |
+  | `owner reminder: suppressed (same urgent reason-set < 24 h) · …` / `suppressed (standing < 7 d) · …` | same reason-set inside its cooldown — digest line only, no ping | none (dedupe: a 3-hourly run cannot spam) |
+  | `owner reminder: nothing needs the owner · …` | feed clean, handoff fresh, no standing blocker due | none |
+  | `owner reminder: disabled (GOLD_OWNER_REMINDER=0)` | switched off on purpose (environment or `.env`) | none |
+  | `owner reminder: report failed to run (<last line>)` | `owner_reminder.py` crashed (an import error, say) | run it by hand; advisory, the sync is unaffected |
+
+  Dedupe lives in the tool's own `owner_reminder_state.json` (24 h urgent / 7 d standing);
+  a *new* reason-set (e.g. a fresh feed hole) has a new hash and pings immediately.
+  Advisory by design except for the NEEDS YOU incident: it never blocks a deploy.
 - **💰 stats** — straight from `status.json`.
 
 ### Deploy states and what they mean
@@ -191,8 +208,9 @@ the quote logger exists, `xm_data/` is part of every data commit.)
 | `…; ENGINE SERVICE NOT ACTIVE` | merged, but the engine unit is not running after the restart | `systemctl status goldbot`, `journalctl -u goldbot -n 50` (**silent**, as above) |
 
 Machine-readable history: `/var/log/gold_autosync.log` (each run's `done.` line ends with
-`handoff=[…] xm=[…] boxalert=[…]`). Per-run detail: `/tmp/autosync_smoke.log`, `/tmp/autosync_check.log`,
-`/tmp/autosync_handoff.log`, `/tmp/autosync_xm.log`, `/tmp/autosync_boxalert.log`.
+`handoff=[…] xm=[…] boxalert=[…] ownerreminder=[…]`). Per-run detail: `/tmp/autosync_smoke.log`,
+`/tmp/autosync_check.log`, `/tmp/autosync_handoff.log`, `/tmp/autosync_xm.log`,
+`/tmp/autosync_boxalert.log`, `/tmp/autosync_ownerreminder.log`.
 
 **Deploying a change to `autosync.sh` itself is safe.** The running bash holds the old file open and `git merge`
 replaces files by unlinking and re-creating them, so the in-flight run keeps reading the *old* copy to the end and
