@@ -11,8 +11,10 @@
 #        on failure -> restarts the engine -> verifies status.json is fresh
 #   3. Runs tools/check_data.py (integrity gate), tools/handoff_check.py (is docs/HANDOFF.md
 #      still telling the truth?), tools/xm_quote_report.py --quiet (is the quote logger
-#      writing?) and tools/box_alert.py --quiet (is the optional box notifier configured
-#      and running?). The last three are ADVISORY: shown in the digest, never block a deploy
+#      writing?), tools/box_alert.py --quiet (is the optional box notifier configured
+#      and running?) and tools/owner_reminder.py --quiet (does the next step need the
+#      owner/host?). The last four are ADVISORY: shown in the digest, never block a deploy.
+#      Exception: an owner reminder that says NEEDS YOU is an incident (immediate send).
 #   4. Sends a one-message digest to the Telegram chat configured in .env
 #
 # Safety model:
@@ -397,7 +399,34 @@ if [ -f tools/box_alert.py ]; then
     log "$BOXALERT_MSG"
 fi
 
-log "done. data=[$DATA_MSG] deploy=[$DEPLOY_MSG] check=[$CHECK_MSG] handoff=[$HANDOFF_MSG] xm=[$XM_MSG] boxalert=[$BOXALERT_MSG]"
+# --- phase 4g: owner reminder (NEEDS YOU = incident, otherwise ADVISORY) ------------
+# tools/owner_reminder.py decides whether the next execution-plan step needs the
+# OWNER or the HOST (feed holes, stale handoff, standing A2/B5/A8 blockers).
+# --quiet always prints one "owner reminder: ..." line and exits 0, so this can
+# never block a deploy. When the line says NEEDS YOU it is added to $EXTRA, so
+# the digest sends immediately (buzz) instead of waiting for the 12 h routine
+# clock. Dedupe lives in the tool's own state file (24 h urgent / 7 d standing),
+# so a 3-hourly run cannot spam. The tool never sends Telegram itself — only
+# this script does — and it holds no Telegram secret. Docs: docs/OWNER-REMINDER.md.
+OWNERREMINDER_MSG=""
+if [ -f tools/owner_reminder.py ]; then
+    GOLD_DATA_DIR="${GOLD_DATA_DIR:-$GOLD_DIR}" \
+        python3 tools/owner_reminder.py --quiet >/tmp/autosync_ownerreminder.log 2>&1
+    OWNERREMINDER_MSG=$(tail -n1 /tmp/autosync_ownerreminder.log)
+    case "$OWNERREMINDER_MSG" in
+        "owner reminder: "*) ;;
+        *) OWNERREMINDER_MSG="owner reminder: report failed to run (${OWNERREMINDER_MSG:-no output})" ;;
+    esac
+    log "$OWNERREMINDER_MSG"
+    case "$OWNERREMINDER_MSG" in
+        *"NEEDS YOU"*)
+            EXTRA="$EXTRA
+👤 $OWNERREMINDER_MSG — see docs/OWNER-REMINDER.md"
+            ;;
+    esac
+fi
+
+log "done. data=[$DATA_MSG] deploy=[$DEPLOY_MSG] check=[$CHECK_MSG] handoff=[$HANDOFF_MSG] xm=[$XM_MSG] boxalert=[$BOXALERT_MSG] ownerreminder=[$OWNERREMINDER_MSG]"
 
 # --- phase 4f: trade summary since the last digest (2026-10-23) --------------------
 # The engine no longer sends per-trade messages (GOLD_TELEGRAM_KINDS; see engine.py and
@@ -495,6 +524,7 @@ else
 📝 handoff: $HANDOFF_MSG
 📡 $XM_MSG
 ${BOXALERT_MSG:+🔔 $BOXALERT_MSG
+}${OWNERREMINDER_MSG:+👤 $OWNERREMINDER_MSG
 }💰 $STATS$EXTRA" "$_silent"
     mkdir -p "$(dirname "$DIGEST_STATE")" 2>/dev/null || true
     printf '%s\n' "$NOW_EPOCH" > "$DIGEST_STATE" 2>/dev/null \

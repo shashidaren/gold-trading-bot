@@ -1051,6 +1051,10 @@ tools/box_report.py   live boxes + the measured box verdict, the chop/retest rea
 tools/box_alert.py    OPTIONAL display-only Telegram notifier: the same pressure.box_alert() decision
                    the dashboard previews, rate-limited, PLUS the 07:00/13:00 UTC session watch
                    plan (--plan, also run by --loop); writes only its own state (deploy/boxalert.service)
+tools/owner_reminder.py  Telegram ping ONLY when the next step needs the owner/host (feed holes,
+                   stale handoff, standing A2/B5/A8 blockers); --quiet line for the autosync digest
+                   (👤), NEEDS YOU = incident (immediate send); deduped 24 h/7 d; never sends itself
+                   (only autosync does), never deploys/judges/arms. docs/OWNER-REMINDER.md
 tools/history_to_log.py broker-history (server time) -> validated UTC bars for `strategy_lab --bars`
 tools/             other analysis / integrity / report scripts (not on the hot path)
 /opt/gold/         live deploy root (autosync from main; never hand-edit)
