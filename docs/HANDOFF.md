@@ -20,22 +20,22 @@ from the first commit.
 <!-- HANDOFF-SNAPSHOT machine-checked by tools/handoff_check.py; refresh with --update -->
 | key | value |
 |---|---|
-| as_of_utc | 2026-12-04 21:57 |
-| data_collection | 676 |
-| closed_trades | 1180 |
-| outcomes | 270W/507L/398BE/5TIME |
-| decisive_wr_pct | 34.7 |
-| engine_ledger_usd | 155.43 |
-| true_equity_usd | 138.50 |
+| as_of_utc | 2026-12-11 21:57 |
+| data_collection | 719 |
+| closed_trades | 1255 |
+| outcomes | 288W/538L/422BE/7TIME |
+| decisive_wr_pct | 34.9 |
+| engine_ledger_usd | 146.40 |
+| true_equity_usd | 129.48 |
 | cost_usd_per_side | 0.20 |
-| net_pnl_usd_at_cost | -833.50 |
+| net_pnl_usd_at_cost | -872.52 |
 | cutover_utc | 2026-10-06 03:00 |
-| structstop_era_trades | 683 |
-| structstop_era_outcomes | 185W/296L/198BE/4TIME |
-| log_bars | 90167 |
-| log_last_bar_utc | 2026-12-04 21:57 |
-| skip_rows | 2520 |
-| open_trade | BUY #1181 @ 3785.35 |
+| structstop_era_trades | 758 |
+| structstop_era_outcomes | 203W/327L/222BE/6TIME |
+| log_bars | 96077 |
+| log_last_bar_utc | 2026-12-11 21:57 |
+| skip_rows | 2680 |
+| open_trade | none |
 <!-- /HANDOFF-SNAPSHOT -->
 
 This block is the **only machine-checked part of the file**: `python3 tools/handoff_check.py`
@@ -228,16 +228,17 @@ ritual before drawing any conclusion. The list below is the detailed version.
 | 2026-10-23 (Telegram routing + watch plan, **message policy only; no runtime/strategy change**) | Owner: the box-watch notice is buried in ~82 messages/day and staring at the screen for it is a long wait. Measured 10 trading days to 10-23: **36.8 skip notices/day (45% of the traffic)**, 14 entries, 14 exits, 4.1 BE-armed, 8 digests, ≈5.1 box notices (worst day 101). **Shipped:** `engine.py` tags every message with a kind (`trade/exit/skip/risk/feed`) and `GOLD_TELEGRAM_KINDS` selects which are sent — unset = today's behaviour byte for byte, `none` = silent, a typo falls back to everything; the filter never touches the trading path or the CSVs. `tools/autosync.sh` digest is rate-limited by `GOLD_DIGEST_EVERY_HOURS` (default 12, `0` = old 3-hourly) with an **incident bypass that always sends at once**, routine digests delivered silently, and a new `🧾 trades:` line summarising closes since the last digest. `pressure.box_plan_next/box_plan_text` + `tools/box_alert.py --plan` (also run inside `--loop`) send **one session watch plan at 07:00 and 13:00 UTC** — levels, both alert prices, what is blocking, ATR-percentile/tick-volume *context* and the 0-of-8 no-edge footer — deduped per (date, session), nothing sent if the box slept through the window or the market is shut. Traffic ≈82 → ≈7–9/day. Smoke **Scenario X** (routing, digest blocks, anchors, dedupe, failed-send retry). `engine.py`/`pressure.py` change means the engine restarts on deploy; the plan needs `deploy/boxalert.service` installed (still optional). Evidence: `docs/PROPOSAL-2026-10-23-telegram-routing.md`. Nothing in §4 moves; the §7 gap trigger and gap-guard blocker are untouched. |
 | 2026-10-23 11:59 UTC (journal + indicator audit, **display-only; no runtime change**) | **695 closed** (140W/300L/253BE/2TIME, 31.8% dec [27.6–36.3], net −$649.24 at $0.40), **198 in struct-stop era** (55W/89L/53BE/1TIME, 38.2% [30.7–46.3], net −$131.63), BUY #697 open @ $4 027.91. `check_data` 0 fail/8 warn, `handoff_check` FRESH, `check_structural_stop` PASS (0 inside), `check_gap_rides` **3/2 REACHED** (+#687 SELL 2026-10-22, no gap-through). New `tools/journal.py` self-journal (BUY vs SELL, ATR/session/hour buckets, 11 lab indicators with Fisher p) + `docs/INDICATOR-AUDIT-2026-10-23.md` — no extra indicator clears the 5 pp + side-split bar; strongest hints ATR-percentile quiet 55.6% vs volatile 31.5% (p=0.014) and volume spike 45% vs thin 20.5% (p=0.031 whole book) are context only. Dashboard Journal tab added (`pressure.journal_read` + `_extra_indicators_series`, `?tab=journal`), like Simple/Boxes/Chart it restarts the dashboard only (`docs/AUTOSYNC.md`). No engine/filter/gate/exit/sizing change; gap-guard blocker unchanged. |
 | 2026-10-23 14:59 UTC (Manual Scalping workspace + refresh, **dashboard/journal-only; no runtime change**) | Owner approved a separate manual page. Built `/scalp` with the shared M1/M5/M15 chart, health context, costed risk/size calculator and a separate atomic self-reported JSON journal (`manual_scalp_journal.json`, git-ignored); no order route and no bot-ledger/state writes. Added `manual_scalp.py`, `scalp_template.py`, routes, operating guide and pure/Flask tests; autosync now restarts the dashboard for its helper modules too, never the engine. Snapshot refreshed to **696 closed**, **199 struct-stop-era trades** (55W/90L/53BE/1TIME), no open trade; guard PASS (0 inside), gap count **3/2**, handoff FRESH. Recorded n=139 judgement and gap-guard blocker unchanged. Pure calculator/journal, chart, existing-dashboard and route tests pass; full `tools/smoke_test.py` PASSED. |
+| 2026-12-12 (collection 719, docs only) | Feed review: #1198 exposed Dec 7–8; no new strategy era. See `docs/REVIEW-2026-12-12-collection-719-feed.md`. |
 
-## 1. Where things stand (2026-12-06, collection 676; data through 2026-12-04 21:57 UTC)
+## 1. Where things stand (2026-12-12, collection 719; bars through 2026-12-11 21:57 UTC)
 
-**Paper only:** `TRADING_MODE = FORWARD_TEST`; LIVE gate CLOSED (17 PASS / 0 TODO / 3 MANUAL). `SL_CLEAR_ATR = 0.5`, `CLEAR15_CUTOVER = None`; the 1.5 window never started and its date gate lapsed without a judgment. The owner chose option B: no deployment under the lapsed registration; a new dated registration at $0.57 round trip and contemporaneous host-flat verification are required. See `docs/REVIEW-2026-12-06-a2-window-decision.md`. The checkout itself shows BUY #1181 open, not evidence of current host status. No rebaseline ever.
+**Paper only:** `TRADING_MODE = FORWARD_TEST`, `SL_CLEAR_ATR = 0.5`, `CLEAR15_CUTOVER = None`. LIVE closed: 17 PASS / 0 TODO / 3 MANUAL. Local ledger flat; host unknown. No rebaseline.
 
-**Book:** 1,180 closed (270W/507L/398BE/5TIME), 34.7% decisive, engine ledger $155.43, true equity $138.50, net −$833.50 at $0.40 round trip. Existing structural-stop era n=683, 38.5% decisive [34.2–42.9], gross −0.010R/trade (pressure report's mean-risk scale; −0.026R on equity runway's per-trade-risk scale), drawdown $207.87. Geometry PASS: 0 inside level, 81.4% level-bound, +0.50 ATR median clearance, 3.08 ATR median risk. Gap rides 11/2 REACHED; old judgment remains closed. Book is negative before costs; no demonstrated edge. Runway ≈246 trades / 18.0 active trading days (90% bootstrap 241–5,011; 25% of draws no burn); not a deadline.
+**Recorded book, not a judgment:** 1,255 closed (288W/538L/422BE/7TIME), 34.9% decisive, paper ledger $146.40, true equity $129.48, net −$872.52 at $0.40 round trip. Structural-stop era n=758, 38.3% decisive, −0.011R gross per trade on mean-risk scale. Geometry PASS (0 inside, 80.9% level-bound, +0.50 ATR median clearance, 3.04 ATR median risk). Scheduled rides 12/2; prior judgment stands.
 
-**Feed:** trailing 14-day forensics reports three BOTH FEEDS DOWN intervals: Nov 26 19:27–20:55 (88 min), Nov 27 19:42–20:55 (73 min), and Dec 4 12:46–13:20 (34 min); 195 expected-open minutes, no exposed trades. Cause not established; B5's literal no-hole condition is not clean. Dec 4 quote rows continue but are STALE, so logger activity is not fresh quote evidence. Request host/feed logs and broker schedule; do not exempt intervals without evidence. Quote sample 51/14 complete days and 6/2 weekends, median $0.55. #819 remains unjudgeable.
+**Feed first:** 3 shared-feed gaps in 14 days (940 expected-open minutes). Dec 4 had stale ticks; Dec 7–8 had no quote rows across the gap. One SELL #1198 spans both overnight intervals; like #819, it cannot be judged. See `docs/REVIEW-2026-12-12-collection-719-feed.md` for host checks.
 
-**Next:** resolve the feed incident and demonstrate host restart durability, then B5's separate DEMO 48-hour evidence run when its feed precondition is met. A2 additionally needs a new dated pre-registration and verified flat host; option B is recorded in `docs/REVIEW-2026-12-06-a2-window-decision.md`. See `docs/REVIEW-2026-12-06-collection-676-refresh.md`. No strategy, cost, order, or ledger changes; $0.57 is required in any next-window registration, not a retroactive edit.
+**Next:** investigate recovery and verify restart durability. B5 requires clean feeds before a separate 48 h DEMO run. A2 never started; the owner chose option B (`docs/REVIEW-2026-12-06-a2-window-decision.md`). Require a new $0.57 registration and verified host flatness, not an extension of the lapsed window.
 
 ## 2. Bot in one paragraph
 
@@ -286,6 +287,8 @@ Stale-feed guard still active. Feed price scale is the **broker demo GOLD
 feed** (~4.4k), not spot XAUUSD.
 
 ## 4. Current risk gates (trade_filter.py)
+
+**2026-12-12:** No risk rule changed. Local flatness does not clear A2. See `docs/REVIEW-2026-12-12-collection-719-feed.md`.
 
 **2026-12-06:** Risk rules unchanged; latest state and feed blockers are in §1 and `docs/REVIEW-2026-12-06-collection-676-refresh.md`.
 
@@ -408,6 +411,8 @@ entry guard / flat-before-close policy is a named candidate (§5a/REVIEW-10-05
 
 
 ## 5. Evidence base (don't re-derive)
+
+**2026-12-12:** Collection 719 supersedes earlier snapshots. #1198 is not judgeable; two exposures refer to one position. See `docs/REVIEW-2026-12-12-collection-719-feed.md`.
 
 **2026-12-06:** collection 676 is the current descriptive snapshot; older readings below are historical and do not reopen lapsed judgments. See `docs/REVIEW-2026-12-06-collection-676-refresh.md`.
 
@@ -627,6 +632,8 @@ that doc):
   alone).
 
 ## 6. Next steps (in order)
+
+**2026-12-12:** First investigate Dec 4 and Dec 7–8 on the host. B5 feed acceptance remains blocked; A2 option B stands. Earlier updates below are historical. See `docs/REVIEW-2026-12-12-collection-719-feed.md`.
 
 **2026-12-06 current:** Three unresolved both-feed holes, including Dec 4 12:46–13:20 UTC, prevent B5 feed acceptance. Investigate host/feed logs and restart durability before the separate DEMO run. A2 requires a new dated registration and host-flat proof after the owner chose option B; the checkout has an open paper trade. Details: `docs/REVIEW-2026-12-06-collection-676-refresh.md`. Older notes below are historical.
 

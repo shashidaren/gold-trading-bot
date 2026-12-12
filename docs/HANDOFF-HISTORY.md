@@ -12,6 +12,18 @@ the same commit (HANDOFF §11 rule 5). Never edit a historical block to change a
 block or a REVIEW instead; that is what makes this file trustworthy. (Created 2026-10-15, when §1 was
 223 lines and 92% of it was history no session had pruned.)
 
+## Replaced 2026-12-12 — HANDOFF §1 as of 2026-12-06 (collection 676)
+
+### Where things stand (2026-12-06, collection 676; data through 2026-12-04 21:57 UTC)
+
+**Paper only:** `TRADING_MODE = FORWARD_TEST`; LIVE gate CLOSED (17 PASS / 0 TODO / 3 MANUAL). `SL_CLEAR_ATR = 0.5`, `CLEAR15_CUTOVER = None`; the 1.5 window never started and its date gate lapsed without a judgment. The owner chose option B: no deployment under the lapsed registration; a new dated registration at $0.57 round trip and contemporaneous host-flat verification are required. See `docs/REVIEW-2026-12-06-a2-window-decision.md`. The checkout itself shows BUY #1181 open, not evidence of current host status. No rebaseline ever.
+
+**Book:** 1,180 closed (270W/507L/398BE/5TIME), 34.7% decisive, engine ledger $155.43, true equity $138.50, net −$833.50 at $0.40 round trip. Existing structural-stop era n=683, 38.5% decisive [34.2–42.9], gross −0.010R/trade (pressure report's mean-risk scale; −0.026R on equity runway's per-trade-risk scale), drawdown $207.87. Geometry PASS: 0 inside level, 81.4% level-bound, +0.50 ATR median clearance, 3.08 ATR median risk. Gap rides 11/2 REACHED; old judgment remains closed. Book is negative before costs; no demonstrated edge. Runway ≈246 trades / 18.0 active trading days (90% bootstrap 241–5,011; 25% of draws no burn); not a deadline.
+
+**Feed:** trailing 14-day forensics reports three BOTH FEEDS DOWN intervals: Nov 26 19:27–20:55 (88 min), Nov 27 19:42–20:55 (73 min), and Dec 4 12:46–13:20 (34 min); 195 expected-open minutes, no exposed trades. Cause not established; B5's literal no-hole condition is not clean. Dec 4 quote rows continue but are STALE, so logger activity is not fresh quote evidence. Request host/feed logs and broker schedule; do not exempt intervals without evidence. Quote sample 51/14 complete days and 6/2 weekends, median $0.55. #819 remains unjudgeable.
+
+**Next:** resolve the feed incident and demonstrate host restart durability, then B5's separate DEMO 48-hour evidence run when its feed precondition is met. A2 additionally needs a new dated pre-registration and verified flat host; option B is recorded in `docs/REVIEW-2026-12-06-a2-window-decision.md`. See `docs/REVIEW-2026-12-06-collection-676-refresh.md`. No strategy, cost, order, or ledger changes; $0.57 is required in any next-window registration, not a retroactive edit.
+
 ## Replaced 2026-12-02 — HANDOFF §1 as of 2026-12-01 (collection 634)
 
 ### Where things stand (as of **2026-12-01 — collection 634; data through 2026-12-01 02:59 UTC**)
