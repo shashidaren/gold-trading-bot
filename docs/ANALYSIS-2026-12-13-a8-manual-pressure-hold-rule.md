@@ -1,9 +1,9 @@
 # A8 — Manual pressure/hold rule (DRAFT, owner to confirm)
 
-**Date:** 2026-12-13 · **Status:** DRAFT proposed by agent, awaiting owner confirmation
+**Date:** 2026-12-13 · **Status:** CONFIRMED by owner 2026-12-13 (recommended values accepted)
 **Owner action:** this is the owner-side A8 blocker (EXECUTION-PLAN §7). The repo refuses
-to invent the owner's trading hypothesis, so these are *recommended* values the owner can
-accept, adjust, or reject. Nothing here changes `engine.py`, `trade_filter.py`,
+to invent the owner's trading hypothesis, so these were *recommended* values the owner
+reviewed and confirmed. Nothing here changes `engine.py`, `trade_filter.py`,
 `SL_CLEAR_ATR`, `CLEAR15_CUTOVER`, `TRADING_MODE`, or any `live_readiness.py` gate.
 
 ## Why a rule is needed
