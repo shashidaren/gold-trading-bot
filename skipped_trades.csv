@@ -2716,3 +2716,7 @@ Timestamp,Reason,Price,ATR
 2026-12-15 01:21:09,SL Cooldown: 42 min remaining (3 consecutive SLs -> 60m cooldown),3675.30,2.74
 2026-12-15 01:22:09,SL Cooldown: 41 min remaining (3 consecutive SLs -> 60m cooldown),3674.82,2.56
 2026-12-15 08:03:08,Blackout: London Open & Early Session Kill-Zone,3709.24,1.59
+2026-12-15 09:58:04,SL Cooldown: 20 min remaining,3702.57,1.54
+2026-12-15 10:07:05,SL Cooldown: 11 min remaining,3708.10,1.47
+2026-12-15 10:14:05,SL Cooldown: 4 min remaining,3704.84,1.25
+2026-12-15 10:33:05,SL Cooldown: 56 min remaining (2 consecutive SLs -> 60m cooldown),3703.46,1.67
