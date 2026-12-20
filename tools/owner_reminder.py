@@ -37,7 +37,6 @@ TRIGGERS (owner involvement needed)
       - A2: new $0.57 pre-registration + host-flat verification (Option B,
         2026-12-06). Cannot deploy under the lapsed registration.
       - B5: DEMO-account evidence + 48 h run (host/operator only).
-      - A8: manual pressure/hold rule undefined (owner definition needed).
       - LIVE gate MANUAL items (cost_model, demo_evidence, edge_evidence).
 
 USAGE
@@ -267,8 +266,6 @@ STANDING = [
      "docs/REVIEW-2026-12-06-a2-window-decision.md"),
     ("B5", "DEMO-account evidence + 48 h run (host/operator only)",
      "docs/CHECKLIST-2026-12-02-host-actions.md"),
-    ("A8", "manual pressure/hold rule undefined (owner definition needed)",
-     "docs/EXECUTION-PLAN.md"),
 ]
 
 
@@ -305,12 +302,12 @@ def decide(feed=None, handoff=None, live=None, now=None, state=None,
             "key": "feed",
             "text": (f"Feed: {len(both)} BOTH FEEDS DOWN hole(s) in {FEED_DAYS} d "
                      f"({lost:.0f} open min{exp_txt}) — host investigation needed"),
-            "doc": "docs/REVIEW-2026-12-06-collection-676-refresh.md",
+            "doc": "docs/REVIEW-2026-12-20-state-refresh.md",
         })
     elif (feed or {}).get("error"):
         urgent.append({"key": "feed-error",
                        "text": f"Feed check failed: {feed['error']}",
-                       "doc": "docs/ANALYSIS-2026-11-22-feed-holes-november.md"})
+                       "doc": "docs/REVIEW-2026-12-20-state-refresh.md"})
     # Handoff: STALE means a session refresh is overdue.
     verdict, detail = handoff
     if verdict == "STALE":

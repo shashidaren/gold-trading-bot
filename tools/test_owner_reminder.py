@@ -92,6 +92,9 @@ class TestDecide(unittest.TestCase):
         self.assertIn("NEEDS YOU", d["line"])
         self.assertIn("standing", d["line"])
 
+    def test_resolved_a8_is_not_a_standing_reminder(self):
+        self.assertEqual([item[0] for item in OR.STANDING], ["A2", "B5"])
+
     def test_feed_holes_are_urgent_and_name_exposed_trade(self):
         d = OR.decide(feed=FEED_HOLES, handoff=("FRESH", "ok"), live=LIVE_OK,
                       now=NOW, state=fresh_state())

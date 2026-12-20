@@ -120,47 +120,30 @@ MILESTONES = [
      "the chart. Ritual refresh + feed_forensics --days 14 clean, so the trailing 14-day acceptance test for B5 is "
      "met on this snapshot; B5 is still a HOST action. No strategy variable, cost, ledger row or order path changed.",
      "docs/ANALYSIS-2026-11-26-manual-desk.md"),
+    ("2026-12-13", "A8 — manual pressure/hold definition confirmed",
+     "Owner confirmed the recommended observation-only definition; no strategy or LIVE gate change. Collect ≥100 matched post-stop observations before any screen.",
+     "docs/ANALYSIS-2026-12-13-a8-manual-pressure-hold-rule.md"),
 ]
 
-# Blockers that no code commit can clear. `who` is the person/place that must act.
+# Current blockers that no local code commit can clear. Keep this list aligned with current evidence.
 BLOCKERS = [
-    ("Owner", "A2 — deploy the registered 1.5 ATR clearance",
-     "G1 is SIGNED (2026-10-27), so the one-line change `SL_CLEAR_ATR 0.5 → 1.5` is authorised. "
-     "It goes in only when the host has NO open position, and the deploy's own commit time becomes "
-     "`strategy_lab.CLEAR15_CUTOVER` in the same change. Until then `check_structural_stop.py "
-     "--era clear15` prints NOT STARTED and the window is unjudged.",
-     "docs/REVIEW-2026-10-27-g1-decision.md"),
-    ("Host", "Sunday-reopen price-bar hole",
-     "~2 h of open-market M1 bars missing on 10-25 (quotes fresh from 22:00, bars resume 23:59). "
-     "Verify mt5feed / goldbot; next chance to observe it is the 10-31/11-01 weekend.",
-     "docs/REVIEW-2026-10-26-full-system-audit.md"),
-    ("Host", "DEMO account + 48 h evidence (B5 — next open step)",
-     "Every code check on the LIVE gate is now PASS (B2/B3/B4 done); what remains is operator evidence: a "
-     "DEMO account with a separate data dir, and a dated report covering fill, SL/TP, BE/time management, "
-     "rejection, disconnect, restart, reconciliation and 48 h stable. The captured spec says REAL. "
-     "The trailing 14-day feed acceptance test is clean on the 2026-11-26 checked-in snapshot, but that "
-     "is not host evidence and does not replace the 48 h DEMO run.",
-     "docs/ANALYSIS-2026-11-12-b4-live-order-safety.md"),
+    ("Owner", "A2 — new $0.57 pre-registration",
+     "The owner selected Option B: never deploy under the lapsed 2026-10-26 registration. A new dated prospective registration with gates/criteria and a single-variable freeze is required before any deployment; the host must be verified flat at deploy time.",
+     "docs/REVIEW-2026-12-06-a2-window-decision.md"),
+    ("Host", "Feed gaps + restart durability",
+     "Current trailing 14-day feed scan reports three BOTH FEEDS DOWN intervals (922 expected-open minutes), including one SELL #1198 spanning two intervals. Causes are unverified; inspect host/terminal/service logs and verify restart durability before B5.",
+     "docs/REVIEW-2026-12-20-state-refresh.md"),
+    ("Host", "DEMO account + 48 h evidence (B5)",
+     "After feed acceptance is clean, run on a separate DEMO account/data directory and document fill, SL/TP, BE/time management, rejection, disconnect, restart, reconciliation, kill switch and 48 h stability. This cannot be completed from the repository checkout.",
+     "docs/DEMO-EVIDENCE-TEMPLATE.md"),
+    ("Host", "A9/E1 — 365+ day MT5 M1 history dump",
+     "Top offline research prerequisite for larger-N M15/H1 validation in goldbot; requires host-exported history before replay. This is research preparation, not edge evidence or a strategy-change approval.",
+     "docs/EXECUTION-PLAN.md"),
     ("Evidence", "Positive net expectancy",
-     "Whole book net −$826 at the registered $0.40 (−$994 at the measured all-in $0.57); negative even at "
-     "$0.00 cost, so no cost assumption rescues it. No independent forward window yet.",
-     "docs/ANALYSIS-2026-11-22-a6-all-in-cost-model.md"),
-    ("Rule", "No new reading at the measured cost until 2026-12-01",
-     "The registered structstop1.5 bar was written at $0.40 round trip ($0.20/side) and its cost-override "
-     "clause did not fire, so re-reading any net figure at the measured $0.57 round trip mid-window would "
-     "be a post-outcome re-cost. $0.57 round trip ($0.285/side) applies from the next window "
-     "(2026-12-01 21:00 UTC at the earliest).",
-     "docs/REVIEW-2026-11-22-a6-cost-decision.md"),
-    ("Host", "November feed outages (3 in 6 days) — trailing 14 d now clean",
-     "Both feeds went silent inside open sessions: 11-04 08:17→19:33 (676 open min), 11-05 03:00→03:26 "
-     "(26 min, #819 open), 11-06 13:50→20:55 (425 min). #819 stays NOT judgeable on bar data. "
-     "2026-11-26 ritual: `python3 tools/feed_forensics.py --days 14` reports 'no hole of 10+ expected-open "
-     "minutes', so the registered acceptance test is MET on the checked-in window (2026-11-12 → 11-26). "
-     "That is NOT host proof: restart durability must still be verified by the operator, and the 48 h DEMO "
-     "run is the real test.",
-     "docs/ANALYSIS-2026-11-22-feed-holes-november.md"),
+     "The paper book remains net negative at the registered cost. Requires a completed prospective forward window on one unchanged strategy with positive net expectancy after realistic costs.",
+     "docs/EXECUTION-PLAN.md"),
     ("Owner", "G2 — real-money approval",
-     "Never delegated to 'Follow execution plan'. Required even if every check is green.",
+     "Never delegated to 'Follow execution plan'; only consider after durable positive expectancy and the separate live-readiness review.",
      "docs/EXECUTION-PLAN.md"),
 ]
 
@@ -225,11 +208,9 @@ def build_timeline(now, progress, counts):
              "One unchanged geometry. SCREEN MET at its registered gate; PASS arm lapsed."),
         _row("cost_basis", "Cost basis — which number is binding", "done", "set",
              _date(COST_AMENDMENT),
-             f"The registered **${ASSUMED_COST:.2f}** round trip is binding for the CURRENT "
-             f"structstop1.5 bar and cannot be replaced mid-window: the bar's own cost-override "
-             f"clause fires only above ${COST_OVERRIDE_RT:.2f}, and the measured all-in is "
-             f"${NEXT_COST:.2f}. Measured **${NEXT_COST:.2f}** is adopted for the NEXT window. "
-             "Net figures at the measured cost are shown as a diagnostic only and are never a bar."),
+             f"The old, never-started structstop1.5 registration at ${ASSUMED_COST:.2f} RT is lapsed; "
+             f"do not deploy under it. The owner requires a new prospective registration at "
+             f"${NEXT_COST:.2f} RT before its first trade. No new window is active."),
         _row("cost_sample", f"Cost sample {days_target} days / {weekends_target} weekends",
              "done" if cost_met else "active",
              "met" if cost_met else f"~{cost_days_left} d left", cost_eta,
@@ -244,15 +225,11 @@ def build_timeline(now, progress, counts):
              "Owner chose branch (A): `structstop1.5` is registered as the binding bar for one "
              "window. The sign-off preceded any post-change trade (BUY #723 was still open under "
              "0.5 ATR), which is what §1 of the PREREG required."),
-        _row("a2", "A2 — the deploy commit itself", "pending", "— (host)", "no open trade",
-             "One line, `SL_CLEAR_ATR 0.5 → 1.5`, plus the cutover it writes. Gate: no open "
-             "position on the host. Record the host's `autosync: merge upstream` commit time as "
-             "`CLEAR15_CUTOVER` — never the PR date (10-13 erratum)."),
-        _row("window_15", "structstop1.5 window (n=150 or date gate)", "pending",
-             f"~{_ceil_days(REGISTERED_END, now)} d left", _date(REGISTERED_END),
-             "Registered, NOT started — the clock begins at the A2 deploy, not at the sign-off. "
-             "~15 trading days at 10–13 trades/day once deployed; the slack is the whole asset: "
-             "a mid-November deploy closes the window date-first with n<150, i.e. no PASS arm."),
+        _row("a2", "A2 — new prospective registration + deploy", "pending", "owner / host", "after new registration",
+             "Owner Option B (2026-12-06): do NOT deploy under the lapsed registration. First prepare and approve a new dated $0.57 RT pre-registration with prospective gates and a single-variable freeze; only then consider deployment after contemporaneous host-flat verification. Local flatness is not host evidence."),
+        _row("window_15", "structstop1.5 window (new registration required)", "pending",
+             "not started", "lapsed 2026-12-01",
+             "The old window never started and its date gate lapsed before deployment; no PASS/FAIL was judged. A new prospective registration is required; no time estimate is a deadline."),
         _row("b2", "B2 — broker-side BE ratchet + 240-min time stop", "done", "done", "2026-10-28",
              "The broker now holds both engine-side exit rules (SLTP to entry at +0.75R, market close at "
              "240 min, booked through the same TIME path). Call-graph checks, 18 fake-MT5 tests, smoke "
@@ -267,18 +244,13 @@ def build_timeline(now, progress, counts):
              "remains**; the gate is CLOSED on the three MANUAL items alone."),
         _row("a6", "A6 — all-in cost model", "done", "done", "2026-11-22",
              "Spread measured ($0.55), swap computed (−$2.66 both-sided), slippage and commission "
-             "DECLARED unobservable with sensitivities → all-in ~$0.57. $0.40 stays registered pending "
-             "an owner decision; the book is negative at $0.00, so no cost rescues it."),
+             "DECLARED unobservable with sensitivities → all-in ~$0.57. Owner decision is recorded: "
+             "$0.40 remains historical for the lapsed registration; $0.57 must be specified in any new window."),
         _row("track_b", "LIVE execution engineering (Track B)", "active",
              f"{counts['todo']} TODO · {counts['manual']} MANUAL", "B5 next (host)",
              "Every code check is PASS; each remaining step is host/operator evidence."),
         _row("demo", "DEMO-account evidence (B5)", "blocked", "— (host)", "host action",
-             "The next open Track-B step and it cannot be produced from the repo: a demo account + separate "
-             "data dir, fill/SLTP/BE/time/rejection/disconnect/restart/reconciliation and 48 h stable. The "
-             "captured spec says REAL. A 48 h DEMO run needs the feed to survive 48 h — three "
-             "BOTH-FEEDS-DOWN outages happened in six days in November. On 2026-11-26 the trailing "
-             "14-day `feed_forensics.py --days 14` read is CLEAN on checked-in data, so the *data* "
-             "precondition is met; host restart durability and the 48 h DEMO run remain operator actions."),
+             "Host-only: separate DEMO account and data dir, plus fill/SLTP/BE/time/rejection/disconnect/restart/reconciliation/kill-switch evidence and 48 h stable operation. The captured account spec says REAL. Current trailing 14-day feed acceptance is NOT clean (three BOTH FEEDS DOWN holes, 922 expected-open minutes); investigate and verify restart durability before starting the DEMO run. See docs/REVIEW-2026-12-20-state-refresh.md."),
         _row("edge_review", "Independent edge reassessment (2–4 months)", "conditional",
              f"~{edge_lo}–{edge_hi} d",
              f"{_date(AUDIT + timedelta(days=edge_lo))} – {_date(AUDIT + timedelta(days=edge_hi))}",
