@@ -60,15 +60,15 @@ class TimelineTests(unittest.TestCase):
         self.assertEqual(by_id["forward_test"]["state"], "done")
         self.assertEqual(by_id["structstop_era"]["state"], "active")
         self.assertEqual(by_id["dst_us"]["state"], "active")
-        # G1 was signed on 2026-10-27 (docs/REVIEW-2026-10-27-g1-decision.md): the row goes done and
-        # the owner's remaining action moves to the next row, A2 — the deploy itself.
+        # G1 is signed, but A2 now needs a fresh registration after the old window lapsed.
         self.assertEqual(by_id["g1"]["state"], "done")
         self.assertEqual(by_id["a2"]["state"], "pending")
-        self.assertIn("no open position", by_id["a2"]["detail"])
+        self.assertIn("do NOT deploy under the lapsed registration", by_id["a2"]["detail"])
+        self.assertEqual(by_id["window_15"]["days_text"], "not started")
         self.assertEqual(by_id["edge_review"]["state"], "conditional")
         self.assertEqual(by_id["live_review"]["state"], "conditional")
         self.assertIn("d elapsed", by_id["forward_test"]["days_text"])
-        self.assertIn("d left", by_id["window_15"]["days_text"])
+
         self.assertIn("–", by_id["edge_review"]["days_text"])
         self.assertNotIn("None", " ".join(str(v) for r in rows for v in r.values()))
 
@@ -94,6 +94,11 @@ class ViewTests(unittest.TestCase):
         self.assertEqual(len(view["pending_checks"]), 3)
         self.assertTrue(view["completed"])
         self.assertTrue(view["blockers"])
+        blocker_text = " ".join(item["what"] for item in view["blockers"])
+        self.assertIn("A2 — new $0.57 pre-registration", blocker_text)
+        self.assertIn("Feed gaps + restart durability", blocker_text)
+        self.assertIn("A9/E1", blocker_text)
+        self.assertNotIn("A8", blocker_text)  # owner definition is confirmed
         self.assertIn("$0.55", view["progress"]["median_spread_text"])
         self.assertIn("not deadlines", view["disclaimer"])
 

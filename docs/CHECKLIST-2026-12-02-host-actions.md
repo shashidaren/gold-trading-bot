@@ -87,7 +87,9 @@ After the deploy (not now):
 
 ## 5. Owner-only backlog (no host work required)
 
-- [ ] **A8** — define the manual pressure/hold rule (blocked since 2026-11-26; the Manual desk tooling exists and waits on a rule, not code).
+**2026-12-20 state:** A8 definition confirmed by owner on 2026-12-13; only private observation collection remains (see `docs/ANALYSIS-2026-12-13-a8-manual-pressure-hold-rule.md`). Feed precondition is currently NOT clean: three BOTH FEEDS DOWN intervals in the trailing 14 days; see `docs/REVIEW-2026-12-20-state-refresh.md`.
+
+- [x] **A8 definition — confirmed 2026-12-13** (merged PR #83); the rule is observation-only and does not change a gate or strategy. Remaining evidence collection is not a decision. See `docs/ANALYSIS-2026-12-13-a8-manual-pressure-hold-rule.md`.
 - [ ] **E2** — post-`2026-12-01` pre-registration candidate: BE-ratchet removal/raise + cooldown-leak closure, single variable, costed at **$0.57** RT (`docs/ANALYSIS-2026-11-27-reversal-pain-points.md`).
 - [ ] **E1** — (host action, unblocked any time): 365+ day MT5 M1 history dump (`tools/mt5_history_dump.py` → `tools/history_to_log.py` → `python3 -m goldbot --bars`) for large-N M15/H1 validation — the top offline research priority; the checked-in `goldbot --compare` has only 7 M15 / 1 H1 trades.
 - [ ] **G2** — real-money approval: only after durable positive expectancy after realistic costs on a meaningful sample, with explicit owner approval. Never implied by anything in this file.
