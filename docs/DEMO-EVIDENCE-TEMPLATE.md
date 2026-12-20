@@ -1,35 +1,26 @@
-# DEMO-EVIDENCE (TEMPLATE — fill with REAL demo data, then rename to DEMO-EVIDENCE.md)
+# DEMO-EVIDENCE (template — fill only with real DEMO results)
 
-> This file is a skeleton. `live_readiness.py` flips `demo_evidence` to PASS only when a
-> real `docs/DEMO-EVIDENCE.md` exists. Do NOT rename this to `DEMO-EVIDENCE.md` until it
-> contains genuine DEMO-account results — faking it defeats the gate's purpose.
-> Required scope (from `tools/live_readiness.py`): fill, SL/TP, BE/time management,
-> restart, rejection, disconnect and reconciliation on a DEMO account.
+> Do not rename this to `DEMO-EVIDENCE.md` until genuine DEMO-account results are recorded. Do not include account identifiers, server/login, balance, credentials, or raw logs in Git. Keep raw logs outside Git.
 
 ## Run metadata
-- Account: DEMO (broker/account id REDACTED — no identifiers in Git)
-- Separate data dir: <path, host-local>
-- Strategy/parameters: unchanged vs registered window <id>
-- Window: <start> → <end> (UTC)
-- Trades taken: <n> · decided: <tp>/<sl> · win rate: <%>
+- Account type: DEMO
+- Separate host-local data directory: <path, no credentials>
+- Strategy/parameters: unchanged from <registered configuration/window>
+- Window UTC: <start> → <end> · duration: <hours>
+- Trades: <n> · TP/SL/BE/TIME: <counts>
 
-## 1. Fill quality
-- Mean slippage vs quoted: <value> · max: <value> · note rejected fills separately.
-
-## 2. SL / TP execution
-- SL filled at/near stop: <count>/<count> · TP: <count>/<count>.
-
-## 3. BE and time-based management
-- BE moves executed as expected: <yes/no + detail>.
-
-## 4. Restart / recovery
-- After a bot restart mid-trade: position + stops restored correctly: <yes/no>.
-
-## 5. Rejection and disconnect handling
-- Order rejections handled: <yes/no> · disconnect recovered without orphaned orders: <yes/no>.
-
-## 6. Reconciliation vs broker statement
-- Bot ledger vs broker statement match: <yes/no, with discrepancy if any>.
+## Execution and recovery evidence
+1. **IOC fill quality:** mean/max slippage vs quoted; list rejections separately.
+2. **SL / TP:** placement and execution results, with counts and anomalies.
+3. **BE + time stop:** +0.75R broker-side ratchet and 240-minute close outcomes.
+4. **Rejection handling:** trigger and safe response; confirm no unintended exposure.
+5. **Disconnect:** outage/recovery behaviour; check for orphaned positions/orders.
+6. **Restart durability:** restart mid-run and verify restored position, stops and state.
+7. **Position/deal reconciliation:** compare broker deals, ticket mapping and realized P&L; record discrepancies.
+8. **Kill switch:** demonstrate the documented safe stop procedure.
+9. **Stability:** document the full 48-hour run and any interruptions.
 
 ## Verdict
-- Demo evidence sufficient to promote `demo_evidence` to PASS: <yes/no>.
+- Passed / failed / inconclusive: <result>
+- Redacted supporting evidence location (host-local, outside Git): <path>
+- Operator and UTC completion time: <name/role, timestamp>

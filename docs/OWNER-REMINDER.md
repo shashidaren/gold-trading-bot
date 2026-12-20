@@ -33,8 +33,9 @@ is its own dedupe state (`owner_reminder_state.json`, git-ignored).
 - **A2:** new $0.57 pre-registration + host-flat verification (Option B, 2026-12-06).
   Cannot deploy under the lapsed registration.
 - **B5:** DEMO-account evidence + 48 h run (host/operator only).
-- **A8:** manual pressure/hold rule undefined (your definition needed).
 - **LIVE gate MANUAL:** `cost_model`, `demo_evidence`, `edge_evidence` (gate CLOSED).
+
+**Resolved, not pinged:** A8 manual pressure/hold definition confirmed 2026-12-13. Remaining ≥100 matched-observation requirement is data collection, not an owner decision. See `docs/ANALYSIS-2026-12-13-a8-manual-pressure-hold-rule.md`.
 
 **Silent otherwise:** the same reason-set inside its cooldown reports
 `suppressed (cooldown)` in the digest line only — no ping. A *new* reason (e.g. a

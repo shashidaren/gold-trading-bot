@@ -856,3 +856,5 @@ Paper only; no runtime change. Ritual refresh on collection 648 (1,134 closed, e
 - 2026-12-06 — Collection 676 ritual: new Dec 4 shared-feed hole; B5 not clean, A2 lapsed-window decision and host-flat proof pending. Docs only; see docs/REVIEW-2026-12-06-collection-676-refresh.md.
 
 - 2026-12-06 — Owner chose option B for lapsed A2: do not deploy old registration; prepare a new dated $0.57 paper registration. No deploy or order. See docs/REVIEW-2026-12-06-a2-window-decision.md.
+
+- 2026-12-20 — Collection 784 ritual refresh: HANDOFF updated to current snapshot, new feed intervals documented (#1198 not judgeable), A8 confirmation reflected, and stale readiness/reminder blockers corrected. Docs/tooling only; no strategy, runtime, order, cost or ledger change. See `docs/REVIEW-2026-12-20-state-refresh.md`.
