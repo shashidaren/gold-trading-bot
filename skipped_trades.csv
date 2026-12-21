@@ -2865,3 +2865,7 @@ Timestamp,Reason,Price,ATR
 2026-12-18 21:52:06,Blackout: Daily Market Rollover & Spread Spike,3657.56,1.16
 2026-12-18 21:53:06,Blackout: Daily Market Rollover & Spread Spike,3657.35,1.10
 2026-12-21 00:58:02,SL Cooldown: 28 min remaining,3683.72,1.75
+2026-12-21 05:52:05,SL Cooldown: 41 min remaining (3 consecutive SLs -> 60m cooldown),3658.44,1.86
+2026-12-21 05:54:05,SL Cooldown: 39 min remaining (3 consecutive SLs -> 60m cooldown),3658.45,1.65
+2026-12-21 05:55:06,SL Cooldown: 38 min remaining (3 consecutive SLs -> 60m cooldown),3659.70,1.69
+2026-12-21 05:57:06,SL Cooldown: 36 min remaining (3 consecutive SLs -> 60m cooldown),3658.27,1.64

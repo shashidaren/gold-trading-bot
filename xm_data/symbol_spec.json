@@ -14,7 +14,7 @@
     "trade_expert": true,
     "trade_mode": 2
   },
-  "captured_utc": "2026-12-20 22:22:51",
+  "captured_utc": "2026-12-21 04:22:55",
   "decoded": {
     "account_kind": "REAL",
     "calc_mode": "CFD_LEVERAGE",
@@ -45,12 +45,12 @@
   "hash": "01f106ba4ad8",
   "label": "",
   "probes": {
-    "calc_margin_usd_0.01lot": 3.66,
+    "calc_margin_usd_0.01lot": 3.65,
     "calc_profit_usd_0.01lot_plus_1usd": 1.0,
-    "price_used": 3656.39
+    "price_used": 3652.45
   },
   "schema": 1,
-  "spread_points_now": 108,
+  "spread_points_now": 50,
   "symbol": "GOLD",
   "symbol_info": {
     "currency_base": "USD",
