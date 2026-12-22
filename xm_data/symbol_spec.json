@@ -14,7 +14,7 @@
     "trade_expert": true,
     "trade_mode": 2
   },
-  "captured_utc": "2026-12-22 04:23:10",
+  "captured_utc": "2026-12-22 10:23:11",
   "decoded": {
     "account_kind": "REAL",
     "calc_mode": "CFD_LEVERAGE",
@@ -45,9 +45,9 @@
   "hash": "01f106ba4ad8",
   "label": "",
   "probes": {
-    "calc_margin_usd_0.01lot": 3.6,
+    "calc_margin_usd_0.01lot": 3.59,
     "calc_profit_usd_0.01lot_plus_1usd": 1.0,
-    "price_used": 3603.21
+    "price_used": 3585.29
   },
   "schema": 1,
   "spread_points_now": 51,
