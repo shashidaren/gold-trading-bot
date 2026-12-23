@@ -2950,3 +2950,8 @@ Timestamp,Reason,Price,ATR
 2026-12-23 08:32:04,Blackout: London Open & Early Session Kill-Zone,3604.81,1.42
 2026-12-23 08:33:04,Blackout: London Open & Early Session Kill-Zone,3605.32,1.45
 2026-12-23 08:35:04,Blackout: London Open & Early Session Kill-Zone,3605.07,1.35
+2026-12-23 12:56:03,SL Cooldown: 4 min remaining,3598.09,1.31
+2026-12-23 13:34:03,Blackout: NY Open & US High-Impact Macro Releases,3598.45,2.86
+2026-12-23 14:07:04,Blackout: NY Open & US High-Impact Macro Releases,3582.61,2.56
+2026-12-23 14:08:04,Blackout: NY Open & US High-Impact Macro Releases,3582.15,2.58
+2026-12-23 14:32:04,Blackout: NY Open & US High-Impact Macro Releases,3584.71,2.31
